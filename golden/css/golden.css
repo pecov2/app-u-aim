@@ -323,7 +323,7 @@ section+section{border-top:1px solid var(--hair2)}
   .cap-hint{display:none}
   .cta .btn{flex:1 1 100%;justify-content:center}
   .facts dd{font-size:30px}
-  .tool-list{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--s3));padding:0 var(--s3) 4px;scroll-padding:0 var(--s3);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--s3),#000 calc(100% - var(--s3)),transparent)}
+  .tool-list{display:flex;flex-direction:row;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--s3));padding:0 var(--s3) 4px;scroll-padding:0 var(--s3);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--s3),#000 calc(100% - var(--s3)),transparent)}
   .tool-list::-webkit-scrollbar{display:none}
   .tool-list button{flex:0 0 auto;width:auto;grid-template-columns:22px auto;gap:8px;padding:7px 14px 7px 7px;border:1px solid var(--hair2);border-radius:999px;white-space:nowrap}
   .tool-list button:before{display:none}
