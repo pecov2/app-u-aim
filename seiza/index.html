@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星座神話図鑑｜88星座の形・ギリシャ神話・星の名前と季節の星空｜Myon ミュオン</title>
+<meta name="description" content="全天88星座の形とギリシャ神話、シリウスやヴェガなど星の名前の由来と日本の呼び名、季節ごとの星空(東京の夜空)、黄道12星座と占星術の12星座のちがいを紹介する無料の星座図鑑。">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
+<link rel="canonical" href="https://app.u-aim.com/seiza/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+</head>
+<body>
+<header class="top">
+  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
+  <div class="ttl"><p class="kicker">Constellations</p><p class="name">星座神話図鑑</p></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">Constellations</p>
+      <h1>夜空にえがかれた、<br>88の物語。</h1>
+      <p class="lead">星座は、星と星をむすんで、人々が神話や暮らしの物語を空に描いたもの。全天<b>88星座</b>の形と神話、星の名前の由来、季節ごとに見える星空を、この図鑑でたどってみましょう。</p>
+      <a class="btn" href="#sky-sec">今月の星空を見る</a>
+    </div>
+    <div class="hero-art night"><div id="heroOri"></div><p class="hl">Orion</p></div>
+  </section>
+
+  <section id="sky-sec">
+    <h2 class="sec"><span class="en">Seasonal Sky</span>季節の星空</h2>
+    <p class="note">東京で、月の15日ごろに見える星空です。まんなかが頭の真上、外側の円が地平線。上が北で、空を見上げたときのように東が左になります。星座の名前をえらぶと物語が読めます。</p>
+    <div class="chips" id="months" role="group" aria-label="月をえらぶ"></div>
+    <div class="chips" id="hours" role="group" aria-label="時刻をえらぶ"><button class="chip" type="button" data-h="19">夜7時</button><button class="chip" type="button" data-h="21">夜9時</button><button class="chip" type="button" data-h="23">夜11時</button></div>
+    <div class="skyw"><svg id="sky" viewBox="-270 -270 540 540" role="img" aria-label="星座の見える空の図"></svg><div id="skynow"></div></div>
+    <div class="ast" id="ast"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">88 Constellations</span>88星座図鑑</h2>
+    <p class="note">いまの88星座は、1928年に国際天文学連合(IAU)が境界線とともに正式に決めたものです。そのうち48星座は、2世紀の天文学者プトレマイオスの書に記された、古代ギリシャからの星座です。</p>
+    <div class="tools"><input class="field" id="q" type="search" placeholder="星座名・星の名前でさがす" aria-label="星座をさがす"><span id="count" class="cnt"></span></div>
+    <div class="chips" id="filters" role="group" aria-label="しぼりこみ"><button class="chip on" data-f="all" type="button">すべて</button><button class="chip" data-f="春" type="button">春</button><button class="chip" data-f="夏" type="button">夏</button><button class="chip" data-f="秋" type="button">秋</button><button class="chip" data-f="冬" type="button">冬</button><button class="chip" data-f="z" type="button">黄道12星座</button><button class="chip" data-f="P" type="button">トレミーの48星座</button><button class="chip" data-f="S" type="button">南天の星座</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">Myths</span>物語でつながる星座</h2>
+    <p class="note">ギリシャ神話の登場人物は、空でもとなりあっています。物語ごとに星座をたどってみましょう。</p>
+    <div class="fams" id="fams"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">Star Names</span>星の名前と由来</h2>
+    <p class="note">明るい星の名前の多くは、ギリシャ・ローマの天文学を受けついだアラビアの言葉から来ています。日本にも、星の色や見える季節にちなんだ呼び名が各地に残っています。</p>
+    <div class="stars" id="stars"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">Zodiac</span>黄道12星座と、占星術の12星座</h2>
+    <div class="zd">
+      <div>
+        <p>太陽が1年かけて星座のあいだを通っていく道を「黄道(こうどう)」といい、そこに並ぶ星座を黄道12星座と呼びます。ただし、占星術で使う「12星座(サイン)」と、夜空の実際の星座は、同じではありません。</p>
+        <p><b>ちがい1:大きさ。</b>占星術のサインは黄道を30°ずつに等しく分けたものですが、実際の星座は大きさがばらばら。おとめ座は太陽が約45日いますが、さそり座はわずか7日ほどです。</p>
+        <p><b>ちがい2:ずれ。</b>地球の自転軸がこまのように首をふる「歳差運動」で、春分点は約2000年かけて星座1つ分ほど西へ動きました。占星術のサインは、いまから約2000年前の星空にもとづいています。</p>
+        <p><b>ちがい3:13番目の星座。</b>天文学の境界線では、太陽はへびつかい座も通ります。ただし、へびつかい座が占星術のサインになったことはありません。</p>
+        <p class="small">どちらが正しいということではなく、占星術は季節の区分を、天文学は星の位置をあらわしている、と考えるとわかりやすいでしょう。</p>
+      </div>
+      <div><table class="zt"><caption>太陽が実際にいる星座(年によって1日前後ずれます)</caption><thead><tr><th>星座</th><th>期間</th></tr></thead><tbody><tr><td>いて座</td><td>12/18〜1/19</td></tr><tr><td>やぎ座</td><td>1/20〜2/16</td></tr><tr><td>みずがめ座</td><td>2/16〜3/11</td></tr><tr><td>うお座</td><td>3/12〜4/18</td></tr><tr><td>おひつじ座</td><td>4/19〜5/13</td></tr><tr><td>おうし座</td><td>5/14〜6/20</td></tr><tr><td>ふたご座</td><td>6/21〜7/20</td></tr><tr><td>かに座</td><td>7/21〜8/9</td></tr><tr><td>しし座</td><td>8/10〜9/15</td></tr><tr><td>おとめ座</td><td>9/16〜10/30</td></tr><tr><td>てんびん座</td><td>10/31〜11/22</td></tr><tr><td>さそり座</td><td>11/23〜11/29</td></tr><tr class="oph"><td>へびつかい座</td><td>11/30〜12/17</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <dialog id="dlg" aria-label="星座のくわしい解説"><div class="dlgin"><button class="x" id="dlgX" aria-label="閉じる">×</button><div id="dlgBody"></div></div></dialog>
+
+  <section id="myonShop"></section>
+
+  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
+
+  <section class="about">
+    <h2>星座神話図鑑について</h2>
+    <p>星座の線のむすびかたには決まりがなく、本や星図によって違うことがあります。ここでは、天文学で広く使われている結びかたの一例を描いています(星の位置と星座の線のデータ:d3-celestial / Olaf Frohn, BSD-3-Clause)。神話には地域や時代によっていくつもの異なる伝承があり、ここでは代表的なものを紹介しています。</p>
+    <p>星座は天文学(国際天文学連合が定めた空の区分)としての星座で、占いで使う「12星座」とは区別しています。占星術の12星座は<a href="../astro/">西洋占星術</a>のページで紹介しています。</p>
+    <div class="links"><a class="pill" href="../astro/">西洋占星術 →</a><a class="pill" href="../moon/">月の満ち欠けカレンダー →</a><a class="pill dark" href="https://spirit.u-aim.com/category/cosmos/"><span class="en">Myon</span>星と宇宙の記事を読む →</a></div>
+  </section>
+</main>
+<!--myon-footer-->
+<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../uchujin/"><span class="mrel-i">星</span><span><b>宇宙人・異星人図鑑</b><small>グレイ、プレアデス、シリウス、アルクトゥルス。ふるさとの星までの距離。</small></span></a><a class="mrel-c" href="../planets/"><span class="mrel-i">曜</span><span><b>惑星と神々の対応図鑑</b><small>七曜と神々・金属の対応、曜日の順の秘密、今日の惑星。</small></span></a><a class="mrel-c" href="../moon/"><span class="mrel-i">月</span><span><b>月のカレンダー</b><small>今日の月の形と次の新月・満月。願いノートつき。</small></span></a></div><a class="mrel-q" href="../quiz/?g=3"><b>?</b><span>「宇宙・天体」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
+<section class="mfcta" aria-label="Myonの無料アプリ">
+  <div class="mfcta-in">
+    <p class="mfcta-en">Free Apps</p>
+    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
+    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
+    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
+  </div>
+</section>
+<footer class="site myonft">
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
+<div class="in f-grid">
+  <div class="f-col f-about">
+    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">A little wisdom for everyday life.</p>
+    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+  </div>
+  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
+  
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</footer>
+<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
+<!--/myon-footer-->
+
+<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
+<script src="js/ads.js"></script>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

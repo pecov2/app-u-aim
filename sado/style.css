@@ -1,0 +1,104 @@
+/* 茶道・侘び寂び — Myon(spirit.u-aim.com)と同じデザイン */
+:root{
+  --y:#F5D66D;--o:#E87950;--p:#D985A5;--g:#78966B;--lav:#DCCFF6;--red:#E5502E;--blue:#3C64C8;
+  --ink:#2A2321;--mute:#6f6662;--soft:#F6F3EE;--line:#e6e0d8;
+  --en:"Shrikhand",Georgia,serif;--bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --blob:46% 54% 42% 58% / 55% 44% 56% 45%;--blob2:30px 20px 34px 22px / 24px 32px 20px 30px}
+* { box-sizing:border-box; min-width:0; }
+[hidden] { display:none !important; }
+body { margin:0; background:#fff; color:var(--ink); line-height:1.8; font-family:var(--bd); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+[tabindex="-1"]:focus { outline:none; }
+
+.small { font-size:13px; color:var(--mute); }
+.en { font-family:var(--en); font-weight:400; }
+.kicker { margin:0 0 6px; font:20px/1.1 var(--en); color:var(--red); }
+
+.top { display:flex; align-items:center; gap:18px; max-width:1080px; margin:0 auto; padding:18px 20px 0; flex-wrap:wrap; }
+.top .back { color:var(--mute); text-decoration:none; font-size:13px; font-weight:700; white-space:nowrap; padding:6px 12px; border-radius:999px; background:var(--soft); }
+.top .back:hover { color:var(--ink); background:var(--lav); }
+.ttl .kicker { margin:0; font-size:18px; }
+.ttl .name { margin:2px 0 0; font:900 20px/1.3 var(--bd); }
+
+main { max-width:1080px; margin:0 auto; padding:24px 20px 56px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 30px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; font:700 16px var(--bd); text-decoration:none; transition:transform .25s cubic-bezier(.3,1.6,.5,1), background .2s; }
+.btn:hover { transform:translateY(-3px) rotate(-1.5deg); background:var(--red); border-color:var(--red); }
+.btn-ghost { background:#fff; color:var(--ink); }
+.btn-ghost:hover { background:var(--y); border-color:var(--ink); }
+.linkbtn { border:0; background:none; padding:0; text-decoration:underline; font-weight:700; color:var(--ink); }
+
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.note { font-size:14px; color:#4a423e; margin:-4px 0 16px; max-width:52em; }
+section + section { margin-top:clamp(44px,6vw,80px); }
+.sec { font:900 clamp(21px,2.8vw,28px)/1.4 var(--bd); margin:0 0 14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.sec .en { font-size:20px; color:var(--red); }
+.hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(20px,5vw,56px); align-items:center; }
+.hero h1 { font:900 clamp(30px,4.6vw,50px)/1.3 var(--bd); margin:0 0 14px; }
+.lead { font-size:16px; color:#3d3532; margin:0 0 22px; max-width:30em; }
+.hero-art { position:relative; isolation:isolate; }
+.hero-art::before { content:""; position:absolute; inset:6%; background:var(--lav); border-radius:var(--blob); z-index:-1; opacity:.7; animation:wob 14s ease-in-out infinite; }
+.hero-art svg { width:100%; height:auto; display:block; overflow:visible; }
+@keyframes wob { 50% { border-radius:55% 45% 52% 48% / 45% 56% 44% 55%; } }
+.fl { animation:fl 5s ease-in-out infinite; } @keyframes fl { 50% { transform:translateY(-10px); } }
+.tw { animation:tw 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center; } .tw:nth-of-type(2n) { animation-delay:-1.2s; }
+@keyframes tw { 50% { transform:scale(.55); opacity:.6; } }
+.field { min-height:54px; padding:0 20px; font:700 17px var(--bd); color:var(--ink); border:2px solid var(--ink); border-radius:999px; background:#fff; }
+.field:focus { outline:3px solid var(--blue); outline-offset:2px; }
+.chip { min-height:38px; padding:0 14px; border:0; border-radius:999px; background:var(--soft); font-weight:700; font-size:13px; transition:background .2s; }
+.chip:hover { background:var(--lav); } .chip.on { background:var(--ink); color:#fff; }
+.card { padding:18px 20px; background:var(--bg,var(--soft)); border-radius:var(--blob2); }
+.msg { min-height:1.4em; font-size:13px; font-weight:700; color:var(--red); margin:8px 0 0; }
+dialog { border:2px solid var(--ink); border-radius:28px; padding:0; width:min(560px,calc(100vw - 24px)); max-height:calc(100vh - 40px); box-shadow:8px 8px 0 var(--lav); }
+dialog::backdrop { background:rgba(42,35,33,.5); }
+.dlgin { position:relative; padding:26px 24px 24px; }
+.x { position:absolute; top:10px; right:10px; width:44px; height:44px; border:0; border-radius:50%; background:var(--soft); font-size:22px; }
+@media (max-width:760px) { .hero { grid-template-columns:minmax(0,1fr); } .hero-art { max-width:300px; margin:0 auto; order:-1; } }
+.now { padding:16px 18px; border-radius:var(--blob2); background:#C9DCB4; } .now b { display:block; font-size:13px; } .now span { font:900 20px var(--bd); } .now p { margin:4px 0 0; font-size:14px; }
+.tea { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:24px; align-items:center; margin-top:12px; }
+#cup { width:100%; display:block; background:#F4EBD5; border-radius:var(--blob2); }
+#cup .bowl { transition:transform .7s cubic-bezier(.3,1.3,.5,1); transform-origin:160px 160px; }
+.tstep { padding:22px 24px; border:2px solid var(--ink); border-radius:30px 22px 34px 24px / 24px 34px 22px 30px; box-shadow:6px 6px 0 var(--lav); }
+.tstep .no { margin:0; font:18px var(--en); color:var(--red); } .tstep h3 { margin:2px 0 6px; font:900 22px var(--bd); } .tstep p { margin:6px 0 0; }
+.say { padding:8px 14px; border-radius:14px; background:#FBF1CC; font-weight:900; } .say:empty { display:none; }
+.sbtn { display:flex; gap:8px; margin-top:14px; } .sbtn .btn { border:0; } .sbtn .btn-ghost { border:2px solid var(--ink); background:#fff; }
+.mons { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:6px; margin:12px 0; }
+.mo { padding:10px 2px; border:2px solid transparent; border-radius:16px; background:var(--bg); text-align:center; font:inherit; color:var(--ink); } .mo b { display:block; font:20px var(--en); } .mo small { font-size:10.5px; font-weight:900; } .mo.on { border-color:var(--ink); box-shadow:0 3px 0 var(--ink); }
+.minfo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:16px; padding:22px 24px; border-radius:var(--blob2); background:var(--bg,#F6F3EE); }
+.minfo h3 { margin:0; font:900 26px var(--bd); } .minfo h3 small { font-size:13px; margin-left:8px; } .minfo .ev { margin:6px 0 0; font-weight:900; } .minfo p { margin:6px 0 0; font-size:14.5px; }
+.minfo dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px; margin:0; } .minfo dt { padding:2px 10px; border-radius:999px; background:#fff; font-weight:900; font-size:12.5px; height:fit-content; text-align:center; } .minfo dd { margin:0; font-size:14.5px; }
+.tools { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr)); gap:10px; }
+.tl2 { padding:14px 16px; border-radius:20px; background:var(--soft); } .tl2 svg { width:70px; height:70px; } .tl2 h3 { margin:2px 0; font:900 17px var(--bd); } .tl2 h3 small { font-size:11.5px; margin-left:6px; } .tl2 p { margin:0; font-size:13px; }
+.ws { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.w2 { padding:22px; border-radius:var(--blob2); background:var(--bg); } .w2 h3 { margin:0; font:900 30px "Noto Serif JP","Hiragino Mincho ProN",serif; } .w2 h3 small { font:900 13px var(--bd); margin-left:8px; } .w2 p { margin:8px 0 0; font-size:14.5px; }
+.rikyu { margin-top:14px; padding:20px 24px; border:2px solid var(--ink); border-radius:24px; } .rikyu h3 { margin:0; font:900 19px var(--bd); } .rikyu ol { margin:10px 0 0; padding-left:1.4em; display:grid; gap:6px; } .rikyu li b { font-size:16px; } .rikyu li span { display:block; font-size:13.5px; color:#3d3532; }
+.people { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr)); gap:10px; margin-top:14px; } .pp { padding:16px; border-radius:20px; background:var(--soft); } .pp h3 { margin:0; font:900 17px var(--bd); } .pp h3 small { font-size:12px; margin-left:6px; color:var(--mute); } .pp p { margin:4px 0 0; font-size:13.5px; }
+@media (max-width:860px) { .tea, .minfo, .ws { grid-template-columns:minmax(0,1fr); } .mons { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+
+.ad { margin:28px 0; } .ad-label { font-size:11px; color:var(--mute); margin-bottom:4px; }
+.about { margin-top:56px; padding:28px clamp(20px,4vw,40px); background:var(--soft); border-radius:32px 24px 36px 26px / 26px 34px 24px 32px; font-size:14px; }
+.about h2 { font:900 17px var(--bd); margin:0 0 6px; }
+.about p { margin:0 0 10px; color:#3d3532; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.pill { display:inline-flex; align-items:baseline; gap:10px; padding:10px 20px; border-radius:999px; background:#fff; border:2px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:700; transition:background .2s, transform .2s; }
+.pill:hover { background:var(--y); transform:translateY(-2px); }
+.pill.dark { background:var(--ink); color:#fff; }
+.pill.dark .en { color:var(--y); font-size:18px; }
+.pill.dark:hover { background:var(--red); border-color:var(--red); }
+
+@media (max-width:760px) {
+  .start { grid-template-columns:minmax(0,1fr); min-height:0; }
+  .start-art { max-width:320px; margin:0 auto; }
+  .opts, .opts.colors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .opts { grid-template-columns:minmax(0,1fr); }
+  .ri { grid-template-columns:64px minmax(0,1fr); gap:14px; padding:20px 18px; }
+  .res-acts .btn { flex:1 1 100%; }
+}
+
+/* Myon のロゴ(ヘッダー左) */
+.myon-logo { display:inline-flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); }
+.myon-logo .ml-en { font:34px/1 var(--en); }
+.myon-logo .ml-ja { font:700 11px var(--bd); color:var(--mute); letter-spacing:.2em; }
+.myon-logo:hover .ml-en { color:var(--red); }
