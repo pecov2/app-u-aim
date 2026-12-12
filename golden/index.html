@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHI OVERLAY | 画面のどこにでも黄金比とフィボナッチを引けるツール | U-AIM APP</title>
+<meta name="description" content="PC画面のどこにでも、TradingViewのフィボナッチ拡張のような線や黄金螺旋・黄金長方形・ファイグリッドを重ねて引ける無料ツール。Windowsソフトとブラウザ拡張(Chrome・Edge)をダウンロードできます。">
+<link rel="canonical" href="https://app.u-aim.com/golden/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHI OVERLAY — 画面のどこにでも、黄金比を。">
+<meta property="og:description" content="フィボナッチ拡張・リトレースメント、黄金螺旋、黄金長方形、ファイグリッドを、チャートにも写真にもデザインにも重ねて引ける無料ツール。">
+<meta property="og:url" content="https://app.u-aim.com/golden/">
+<meta property="og:image" content="https://app.u-aim.com/golden/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon32.png">
+<link rel="apple-touch-icon" href="img/icon256.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PHI OVERLAY","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11, Google Chrome, Microsoft Edge","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"url":"https://app.u-aim.com/golden/","softwareVersion":"1.0.0","description":"画面のどこにでもフィボナッチ拡張・リトレースメント、黄金螺旋、黄金長方形、ファイグリッドを重ねて引けるツール。"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14120d; --ink2:#1c1912; --ink3:#25211a; --line:rgba(232,181,59,.22); --line2:rgba(255,255,255,.08);
+  --gold:#E8B53B; --gold2:#f4cf72; --paper:#efe6d2; --mute:#a89f8b;
+  --phi:1.618; --s1:8px; --s2:13px; --s3:21px; --s4:34px; --s5:55px; --s6:89px; --s7:144px;
+  --serif:"Cormorant Garamond","Noto Serif JP",serif; --jserif:"Noto Serif JP",serif; --sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 15.5px/1.85 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold2)}
+img,svg,canvas{display:block;max-width:100%}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;font-size:13px;letter-spacing:.06em}
+.top a{color:var(--mute);text-decoration:none}.top a:hover{color:var(--gold2)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper)!important;font-family:var(--serif);font-size:19px;letter-spacing:.12em}
+.brand img{width:26px;height:26px;border-radius:6px}
+
+/* hero: laid out on a golden rectangle */
+.hero{position:relative;display:grid;grid-template-columns:1fr .618fr;gap:var(--s5);align-items:center;min-height:min(78vh,720px);padding:var(--s5) 0 var(--s6)}
+.hero-art{position:absolute;inset:0 -20% 0 auto;width:min(980px,90vw);pointer-events:none;opacity:.9}
+.hero-art svg{width:100%;height:auto}
+.hero-copy{position:relative;z-index:1}
+.kicker{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px;letter-spacing:.06em;margin:0 0 var(--s2)}
+h1{font-family:var(--jserif);font-weight:700;font-size:clamp(34px,5.2vw,60px);line-height:1.32;letter-spacing:.02em;margin:0 0 var(--s3)}
+h1 em{font-style:normal;color:var(--gold2);background:linear-gradient(transparent 72%,rgba(232,181,59,.22) 0)}
+.lead{color:#d9cfb9;max-width:34em;margin:0 0 var(--s4);font-size:16.5px}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:var(--sans)}
+.btn svg{width:18px;height:18px}
+.btn.gold{background:var(--gold);color:#1a1409;box-shadow:0 8px 28px rgba(232,181,59,.28)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(232,181,59,.38)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(232,181,59,.45)}
+.btn.ghost:hover{background:rgba(232,181,59,.08)}
+.meta{margin-top:var(--s3);font-size:12.5px;color:var(--mute);letter-spacing:.03em}
+.hero-side{position:relative;z-index:1;align-self:end;border-left:1px solid var(--line);padding-left:var(--s3);font-size:13.5px;color:var(--mute)}
+.hero-side b{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold2);font-weight:600;letter-spacing:.02em}
+.hero-side p{margin:4px 0 var(--s3)}
+
+section{padding:var(--s6) 0;border-top:1px solid var(--line2)}
+.sec-head{display:grid;grid-template-columns:.382fr .618fr;gap:var(--s4);margin-bottom:var(--s5);align-items:end}
+.sec-head .num{font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--gold)}
+h2{font-family:var(--jserif);font-weight:700;font-size:clamp(25px,3.2vw,36px);line-height:1.45;margin:6px 0 0}
+.sec-head p{margin:0;color:#cfc5ae}
+
+/* demo */
+.demo{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0f0e0a}
+.demo canvas#chart{width:100%;height:clamp(300px,42vw,470px)}
+.demo-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);padding:14px 18px;border-top:1px solid var(--line2);background:var(--ink2);font-size:13.5px;color:var(--mute)}
+.demo-bar b{color:var(--paper);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.step{padding:var(--s3);border:1px solid var(--line2);border-radius:14px;background:var(--ink2)}
+.step i{font-style:normal;font-family:var(--serif);color:var(--gold);font-size:22px}
+.step h3{margin:2px 0 6px;font-size:15.5px}
+.step p{margin:0;font-size:13.5px;color:var(--mute)}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.tool{background:var(--ink);padding:var(--s4) var(--s3) var(--s3);transition:background .25s}
+.tool:hover{background:var(--ink2)}
+.tool svg{width:100%;height:120px;margin-bottom:var(--s3)}
+.tool h3{font-family:var(--jserif);font-size:17px;margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+.tool h3 kbd{font:600 11px var(--sans);color:var(--gold);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.tool p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.75}
+
+/* downloads */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.card{position:relative;padding:var(--s4);border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#1f1b13,#15130e 60%)}
+.card .tag{font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.card h3{font-family:var(--jserif);font-size:24px;margin:4px 0 var(--s2)}
+.card ul{margin:0 0 var(--s3);padding-left:1.2em;color:#d6ccb5;font-size:14px}
+.card ol{margin:var(--s3) 0 0;padding-left:1.3em;color:var(--mute);font-size:13.5px}
+.card ol li{margin-bottom:4px}
+.card code{font-size:12.5px;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;color:var(--paper)}
+.card .small{font-size:12.5px;color:var(--mute);margin-top:var(--s2)}
+.note{margin-top:var(--s3);padding:14px 18px;border-radius:12px;background:rgba(232,181,59,.07);border:1px solid var(--line);font-size:13.5px;color:#d8cdb4}
+
+/* keys */
+table.keys{width:100%;border-collapse:collapse;font-size:14px}
+.keys td{padding:11px 4px;border-bottom:1px solid var(--line2);vertical-align:top}
+.keys td:first-child{width:38%;white-space:nowrap}
+.keys kbd{font:600 12.5px var(--sans);color:var(--gold2);background:rgba(255,255,255,.06);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;margin-right:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.cols h3{font-family:var(--jserif);font-size:16px;color:var(--gold2);margin:0 0 var(--s2)}
+
+/* faq */
+details{border-bottom:1px solid var(--line2);padding:var(--s3) 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-family:var(--serif);font-size:22px;line-height:1;transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:#cbc1aa;font-size:14.5px}
+
+footer{border-top:1px solid var(--line2);padding:var(--s5) 0 var(--s6);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--mute)}
+
+.float-try{position:fixed;right:20px;bottom:20px;z-index:50;display:none}
+.float-try.show{display:inline-flex}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:var(--s4)}
+  .hero-art{opacity:.35;inset:0 -40% 0 auto}
+  .hero-side{display:flex;gap:var(--s4);border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:var(--s3)}
+  .sec-head,.dl,.cols,.steps{grid-template-columns:1fr}
+  .sec-head{gap:var(--s2)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.draw-in path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.6s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon64.png" alt="" width="26" height="26">PHI OVERLAY</a>
+    <a href="https://app.u-aim.com/">U-AIM APP へ戻る</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-art" aria-hidden="true"><svg id="heroSvg" viewBox="0 0 1000 618"></svg></div>
+    <div class="hero-copy">
+      <p class="kicker">Golden ratio, anywhere on your screen.</p>
+      <h1>画面のどこにでも、<br><em>黄金比</em>を引く。</h1>
+      <p class="lead">TradingViewのフィボナッチ拡張のような線や、黄金螺旋・黄金長方形・ファイグリッドを、チャートにも写真にもデザインにも重ねられる無料ツールです。Windowsソフトとブラウザ拡張の2つを用意しました。</p>
+      <div class="cta">
+        <a class="btn gold" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>無料でダウンロード</a>
+        <button class="btn ghost" id="tryBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 12.3a1.2 1.2 0 0 1 1.3-1.4 2.4 2.4 0 0 1 2.2 2.6 4 4 0 0 1-4.1 3.7 6.2 6.2 0 0 1-6.1-6.6A9.6 9.6 0 0 1 16 2"/></svg>このページで試す</button>
+      </div>
+      <p class="meta">Windows 10 / 11・Chrome / Edge 対応 ・ バージョン 1.0.0 ・ 無料</p>
+    </div>
+    <aside class="hero-side">
+      <div><b>7</b><p>描画ツール</p></div>
+      <div><b>1.618</b><p>どこでも重ねて引ける</p></div>
+      <div><b>3.4<small style="font-size:.5em">MB</small></b><p>インストール不要</p></div>
+    </aside>
+  </div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">01 — TRY</div><h2>まずはここで<br>引いてみてください</h2></div>
+      <p>「このページで試す」を押すと、ソフトと同じ描画モードがこのページ全体に重なります。下のチャートで、安値→高値→押し目の順にクリックすると、フィボナッチ拡張が引けます。</p>
+    </div>
+    <div class="demo">
+      <canvas id="chart" aria-label="練習用のローソク足チャート"></canvas>
+      <div class="demo-bar"><span><b>練習用チャート</b>(架空の値動き)</span><button class="btn gold" id="tryBtn2" type="button" style="padding:9px 18px;font-size:13.5px">描画モードをON</button></div>
+    </div>
+    <div class="steps">
+      <div class="step"><i>i.</i><h3>ツールを選ぶ</h3><p>上に出るバーから選ぶか、数字キー <b>1〜7</b> で切り替えます。</p></div>
+      <div class="step"><i>ii.</i><h3>ドラッグで引く</h3><p>点を順にクリックしてもOK。引いた図形は移動・拡大・回転できます。</p></div>
+      <div class="step"><i>iii.</i><h3>Escで表示だけに</h3><p>図形を残したまま下の画面を操作できます。ソフトでは <b>Ctrl+Alt+G</b> で再開。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">02 — TOOLS</div><h2>7つの描画ツール</h2></div>
+      <p>トレードの分析にも、写真の構図確認にも、ロゴやWebデザインの比率チェックにも。色・線の太さ・表示するレベルは自由に変えられます。</p>
+    </div>
+    <div class="tools" id="toolGrid"></div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">03 — DOWNLOAD</div><h2>ダウンロード</h2></div>
+      <p>どちらも無料です。デスクトップのどの画面にも重ねたいならWindows版、ブラウザの中だけで十分なら拡張機能が手軽です。</p>
+    </div>
+    <div class="dl">
+      <div class="card">
+        <div class="tag">WINDOWS SOFTWARE</div>
+        <h3>PHI OVERLAY for Windows</h3>
+        <ul>
+          <li>デスクトップ全体・どのアプリの上にも重ねられる</li>
+          <li>マルチモニター・高解像度(125%〜200%)対応</li>
+          <li>図形は自動で保存、次に起動したときも残る</li>
+          <li>インストール不要、exeを開くだけ</li>
+        </ul>
+        <a class="btn gold" href="download/PhiOverlay-1.0.0-win.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows版をダウンロード(.zip)</a>
+        <ol>
+          <li>zipを展開して <code>PhiOverlay.exe</code> を開きます。</li>
+          <li>「WindowsによってPCが保護されました」と出たら「詳細情報」→「実行」を押します。</li>
+          <li>画面上部にツールバーが出たら準備完了。<b>Ctrl+Alt+G</b> で描画のON/OFFです。</li>
+        </ol>
+        <p class="small">Windows 10 / 11(64bit)。終了はタスクトレイのアイコンを右クリック →「終了」。</p>
+      </div>
+      <div class="card">
+        <div class="tag">BROWSER EXTENSION</div>
+        <h3>PHI OVERLAY for Chrome / Edge</h3>
+        <ul>
+          <li>TradingViewなど、開いているページの上に重ねられる</li>
+          <li>ページごとに図形を保存</li>
+          <li>Mac・Chromebookでも使える</li>
+          <li>ボタン1つ、または <b>Alt+Shift+G</b> でON/OFF</li>
+        </ul>
+        <a class="btn gold" href="download/PhiOverlay-extension-1.0.0.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>拡張機能をダウンロード(.zip)</a>
+        <ol>
+          <li>zipを展開します(フォルダは消さずに置いておきます)。</li>
+          <li>アドレスバーに <code>chrome://extensions</code>(Edgeは <code>edge://extensions</code>)と入力し、右上の「デベロッパーモード」をONにします。</li>
+          <li>「パッケージ化されていない拡張機能を読み込む」を押し、展開したフォルダを選びます。</li>
+          <li>ツールバーの拡張機能アイコンからピン留めしておくと便利です。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note">チャートを動かしたりスクロールしたりしても、図形は画面に置いたままの位置に残ります(チャートの価格には連動しません)。分析のときは、チャートを止めてから引くのがおすすめです。</div>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">04 — SHORTCUTS</div><h2>ショートカット</h2></div>
+      <p>描画モードのあいだ使えるキーです。ツールバーの歯車ボタンからも確認できます。</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>全体</h3>
+        <table class="keys">
+          <tr><td><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></td><td>描画モードのON/OFF(Windows版)</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>H</kbd></td><td>図形の表示/非表示(Windows版)</td></tr>
+          <tr><td><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></td><td>描画のON/OFF(拡張機能)</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>引きかけを取り消し → 選択解除 → 表示だけに戻る</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Y</kbd></td><td>元に戻す / やり直し</td></tr>
+          <tr><td>右クリック</td><td>引きかけの図形を取り消し</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>ツールと図形</h3>
+        <table class="keys">
+          <tr><td><kbd>1</kbd>〜<kbd>7</kbd> / <kbd>V</kbd></td><td>ツールの切り替え / 選択ツール</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>選んだ図形を削除</td></tr>
+          <tr><td><kbd>D</kbd></td><td>選んだ図形を複製</td></tr>
+          <tr><td><kbd>R</kbd> / <kbd>Shift</kbd><kbd>R</kbd></td><td>90°回転(螺旋・長方形・グリッド)</td></tr>
+          <tr><td><kbd>F</kbd> / <kbd>Shift</kbd><kbd>F</kbd></td><td>左右反転 / 上下反転</td></tr>
+          <tr><td>矢印キー</td><td>1pxずつ移動(<kbd>Shift</kbd>で10px)</td></tr>
+          <tr><td><kbd>Shift</kbd>+回転ハンドル</td><td>15°刻みで回転</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">05 — FAQ</div><h2>よくある質問</h2></div>
+      <p></p>
+    </div>
+    <details><summary>本当に無料ですか?</summary><p>はい、どちらも無料で使えます。アカウント登録もいりません。</p></details>
+    <details><summary>フィボナッチ拡張はどう引けばいいですか?</summary><p>TradingViewの「トレンドベースのフィボナッチ・エクステンション」と同じく、①波の始点 ②波の終点 ③押し目(戻り)の順に3点を置きます。③から①→②の値幅を0.618倍・1倍・1.618倍…した位置に水平線が引かれます。</p></details>
+    <details><summary>描画中はほかのアプリが操作できません</summary><p>描画モード中は画面全体が描画用になります。<b>Esc</b> か <b>Ctrl+Alt+G</b> で「表示だけ」に戻すと、図形を残したまま普段どおり操作できます。ほかのアプリに切り替えたときも自動で表示だけに戻ります。</p></details>
+    <details><summary>画面共有や録画に映りますか?</summary><p>Windows版は画面の一番上に重なる透明なウィンドウなので、画面全体を共有・録画すると図形も映ります。映したくないときは <b>Ctrl+Alt+H</b> で隠せます。</p></details>
+    <details><summary>図形やレベルの設定はどこに保存されますか?</summary><p>Windows版はパソコンの中(<code>%APPDATA%\PHI OVERLAY</code>)、拡張機能はブラウザの中に保存されます。インターネットには送信しません。</p></details>
+    <details><summary>アンインストールするには?</summary><p>Windows版は終了してから exe を削除するだけです(設定も消すなら上の保存フォルダも削除)。自動起動をONにしていた場合は、先にトレイメニューでOFFにしてください。拡張機能は拡張機能の管理画面から削除できます。</p></details>
+    <details><summary>Macで使えますか?</summary><p>ソフトはWindows専用です。MacではChrome / Edgeの拡張機能をお使いください。</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>PHI OVERLAY 1.0.0 — U-AIM</span>
+    <span><a href="https://app.u-aim.com/">U-AIM APP</a> ・ <a href="https://u-aim.com/">u-aim.com</a></span>
+  </footer>
+</div>
+
+<button class="btn gold float-try" id="floatTry" type="button">描画モードをON</button>
+
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>
