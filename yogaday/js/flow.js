@@ -1,0 +1,15 @@
+window.FLOWS=[["morning", "朝の目ざめヨガ", "約6分・体をやさしく起こす", [["tada", 30], ["vrksa", 30], ["vira2", 40], ["trikona", 40], ["cat", 40], ["dog", 40], ["cobra", 30], ["child", 40], ["sukha", 60]]], ["night", "夜のゆるめヨガ", "約6分・眠る前に", [["sukha", 40], ["cat", 40], ["child", 60], ["twist", 40], ["paschi", 50], ["bridge", 30], ["sava", 120]]], ["desk", "すきま3分ヨガ", "約3分・立ってできる", [["tada", 30], ["utka", 25], ["vira1", 35], ["uttana", 35], ["tada", 30], ["vrksa", 30]]], ["power", "しっかりヨガ", "約8分・体を動かしたい日", [["tada", 20], ["utka", 30], ["vira1", 40], ["vira2", 40], ["vira3", 30], ["trikona", 40], ["plank", 30], ["dog", 40], ["nava", 30], ["bridge", 40], ["camel", 30], ["child", 40], ["sava", 90]]]];
+(function(){var $=function(s){return document.querySelector(s)},P={},F,i,t,left,run,timer,KEY='myon-yogaday-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function stat(){var s=load();$('#ylog').textContent=s.n?'これまで '+s.n+' 回、合計 '+Math.round((s.sec||0)/60)+' 分のヨガをしました。':''}
+function show(){var st=F[3][i],p=P[st[0]];left=st[1];$('#yname').textContent=F[1];$('#ystep').textContent=(i+1)+' / '+F[3].length;$('#yfig').innerHTML=poseSVG(p,260);$('#ypose').textContent=p[1];$('#ytip').textContent=p[7][Math.min(1,p[7].length-1)];tick(true)}
+function tick(first){var st=F[3][i],tot=st[1],ph=(tot-left)%8;$('#ysec').textContent=left+'秒';$('#ybw').textContent=ph<4?'吸って':'吐いて';$('#yring').style.strokeDashoffset=327*(left/tot)}
+function step(){if(!run)return;left--;t++;if(left<=0){if(i<F[3].length-1){i++;show()}else{done();return}}else tick()}
+function done(){clearInterval(timer);run=false;var s=load();s.n=(s.n||0)+1;s.sec=(s.sec||0)+t;save(s);$('#ypose').textContent='おつかれさまでした';$('#ytip').textContent='最後に深呼吸をひとつ。今日の体の感じを、少しだけ覚えておきましょう。';$('#ypause').hidden=true;stat()}
+function start(k){F=FLOWS.filter(function(f){return f[0]===k})[0];i=0;t=0;run=true;$('#yplay').hidden=false;$('#ypause').hidden=false;$('#ypause').textContent='一時停止';show();clearInterval(timer);timer=setInterval(step,1000);$('#yplay').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('DOMContentLoaded',function(){POSES.forEach(function(p){P[p[0]]=p});$('#yheroart').innerHTML=poseSVG(P.vira2,300);
+ $('#yflows').innerHTML=FLOWS.map(function(f){return '<button class="yf" data-f="'+f[0]+'">'+poseSVG(P[f[3][0][0]],70)+'<span><b>'+f[1]+'</b><small>'+f[2]+'・'+f[3].length+'ポーズ</small><span class="mini">'+f[3].map(function(s){return poseSVG(P[s[0]],26)}).join('')+'</span></span></button>'}).join('');
+ $('#yflows').onclick=function(e){var b=e.target.closest('.yf');if(b)start(b.dataset.f)};
+ $('#ypause').onclick=function(){run=!run;this.textContent=run?'一時停止':'再開'};
+ $('#ynext').onclick=function(){if(i<F[3].length-1){i++;show()}else done()};$('#yprev').onclick=function(){if(i>0){i--;show()}};
+ $('#ystop').onclick=function(){clearInterval(timer);run=false;$('#yplay').hidden=true;$('#flows').scrollIntoView({behavior:'smooth'})};stat()});})();
