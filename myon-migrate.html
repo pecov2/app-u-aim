@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>記録の引き継ぎ</title>
+<script>
+/* Myon のアプリは spirit.u-aim.com/apps/ に引っ越しました。
+   このアドレスにこの端末で保存していた記録を、引っ越し先のページ(spirit.u-aim.com)にだけ、この端末の中で渡します。 */
+(function () {
+  if (window.parent === window) return;
+  var d = {}, n = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (/^(uaim[._]|phi-overlay)/.test(k)) continue;   // 詰将棋・英単語・黄金比ツールの記録は渡さない
+      d[k] = localStorage.getItem(k); n++;
+    }
+  } catch (e) {}
+  window.parent.postMessage({ myonMigrate: 1, n: n, d: d }, 'https://spirit.u-aim.com');
+})();
+</script>

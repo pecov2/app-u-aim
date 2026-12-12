@@ -3,129 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>チャクラ・エネルギー図鑑｜7つのチャクラ・クンダリニー・ナーディー・プラーナ｜Myon ミュオン</title>
-<meta name="description" content="7つのチャクラ(ムーラダーラからサハスラーラまで)の位置、色、元素、種字、意味と瞑想のしかたを体の図で紹介。クンダリニー、ナーディー(イダー・ピンガラ・スシュムナー)、プラーナと五つの風、片鼻交互呼吸、ヨーガの伝統と歴史も学べる無料アプリ。">
-<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
-<link rel="canonical" href="https://app.u-aim.com/chakra/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+<title>チャクラ・エネルギー図鑑(引っ越しました)</title>
+<link rel="canonical" href="https://spirit.u-aim.com/apps/chakra/">
+<script>location.replace('https://spirit.u-aim.com/apps/chakra/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://spirit.u-aim.com/apps/chakra/"></noscript>
+<style>body{margin:0;padding:48px 20px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;text-align:center;color:#2A2321}a{color:#E5502E;font-weight:700}</style>
 </head>
 <body>
-<header class="top">
-  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
-  <div class="ttl"><p class="kicker">Chakras</p><p class="name">チャクラ・エネルギー図鑑</p></div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-text">
-      <p class="kicker">Chakras</p>
-      <h1>体をめぐる、<br>7つの光の輪。</h1>
-      <p class="lead">チャクラは、ヨガやインドの伝統で語られてきた、体の中心線にある7つのエネルギーの場。それぞれの<b>位置・色・意味・瞑想のしかた</b>を、体の図で見ていきましょう。</p>
-      <div class="chips" id="pick" role="group" aria-label="チャクラを選ぶ"></div>
-    </div>
-    <div class="hero-art body"><svg id="body" viewBox="0 0 300 440" role="img" aria-label="体と7つのチャクラの図。チャクラを選べます"></svg></div>
-  </section>
-
-  <section id="info" class="info" aria-live="polite"></section>
-
-  <section id="med">
-    <h2 class="sec"><span class="en">Meditation</span>7つのチャクラをめぐる瞑想</h2>
-    <p class="note">下のチャクラから順に、ひとつずつ光を思いうかべていく、やさしい瞑想です。楽な姿勢で座り、目を閉じて、画面の案内と音に合わせてください。</p>
-    <div class="mg"><div class="orb" id="orb"><span id="ol"></span></div><div class="mc"><p class="mn" id="mn">はじめる準備ができたら、スタートを押してください。</p><p class="mt" id="mt"></p><div class="opt"><span>1つあたり</span><div class="chips" id="dur"></div></div><div class="rb"><button class="btn" id="go">スタート</button><label class="snd"><input type="checkbox" id="snd" checked> 音のガイド</label></div></div></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Overview</span>7つのチャクラ早見表</h2>
-    <div class="tbl" id="tbl"></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Nadi &amp; Kundalini</span>ナーディーとクンダリニー</h2>
-    <p class="note">ヨーガの伝統では、体には生命エネルギーが流れる<b>ナーディー</b>(管)が7万2千本あるとされます。なかでも大切なのが、背骨にそった3本。そして背骨のいちばん下には、<b>クンダリニー</b>という力が、蛇のように3回半とぐろを巻いて眠っていると語られてきました。</p>
-    <div class="nw">
-      <div class="nd2"><svg id="nadi" viewBox="0 0 240 420" role="img" aria-label="背骨にそった3本のナーディーと、根もとで眠るクンダリニーの図"></svg><button class="btn" id="kgo" type="button">クンダリニーが昇るようすを見る</button></div>
-      <div class="nl">
-        <div class="nc" style="--c:#CFE1F5"><b>イダー<small>Iḍā</small></b><span>左・月・陰</span><p>左の鼻孔にはじまり、心を静め、冷やす、月のエネルギーの通り道。</p></div>
-        <div class="nc" style="--c:#F8C4A8"><b>ピンガラ<small>Piṅgalā</small></b><span>右・太陽・陽</span><p>右の鼻孔にはじまり、体を温め、活動させる、太陽のエネルギーの通り道。</p></div>
-        <div class="nc" style="--c:#F5D66D"><b>スシュムナー<small>Suṣumṇā</small></b><span>中央・背骨</span><p>背骨の中心を通る管。イダーとピンガラの流れがととのって調和すると、スシュムナーがひらくとされます。</p></div>
-        <div class="nc" style="--c:#DCCFF6"><b>クンダリニー<small>Kuṇḍalinī</small></b><span>眠れる力</span><p>サンスクリット語で「とぐろを巻くもの」。目覚めるとスシュムナーを昇り、チャクラを一つずつ通って、頭頂で純粋な意識(シヴァ)とひとつになるとされます。タントラの伝統では、女神シャクティの力として語られます。</p></div>
-      </div>
-    </div>
-    <p class="small">クンダリニーの目覚めを無理に求める修行は、伝統的に、経験ある指導者のもとで行うものとされてきました。ここで紹介するのは、ゆったりとした呼吸と瞑想の範囲にとどめてください。</p>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Prana</span>プラーナ ― 五つの風</h2>
-    <p class="note">プラーナはサンスクリット語で「息」「生命力」。宇宙に満ち、呼吸を通して体をめぐる生命エネルギーです。体のなかでは、はたらきの違う五つの「風(ヴァーユ)」に分かれるとされます。</p>
-    <div class="va" id="vayu"></div>
-    <div class="ns">
-      <h3>ナーディー・ショーダナ(片鼻交互呼吸)</h3>
-      <p>イダーとピンガラの流れをととのえる、昔から伝わるやさしい呼吸法です。</p>
-      <ol><li>楽に座り、右手の親指で右の鼻をおさえ、左の鼻からゆっくり吸う。</li><li>薬指で左の鼻をおさえ、親指をはなして右の鼻から吐く。</li><li>そのまま右の鼻から吸い、左の鼻から吐く。これで1回。</li><li>無理のない長さで、5〜10回くりかえす。苦しくなったら、すぐにふつうの呼吸に戻ります。</li></ol>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Tradition</span>ヨーガとチャクラの伝統</h2>
-    <ol class="tl">
-      <li><b>紀元前</b>ウパニシャッド文献に、心臓から出る管(ナーディー)や、内なる息の考えがあらわれる</li>
-      <li><b>2〜4世紀ごろ</b>パタンジャリ『ヨーガ・スートラ』。心のはたらきを静めるヨーガを、八つの段階(八支則)にまとめる</li>
-      <li><b>7〜11世紀ごろ</b>タントラの伝統のなかで、チャクラとクンダリニーの体系が発展。流派によってチャクラの数は4つ、6つ、それ以上とさまざま</li>
-      <li><b>11〜15世紀</b>ハタ・ヨーガが成立。『ハタ・ヨーガ・プラディーピカー』で、体の姿勢と呼吸によるクンダリニーの目覚めが説かれる</li>
-      <li><b>1577年</b>『シャット・チャクラ・ニルーパナ』(6つのチャクラの解説)。いまの7チャクラの考えの直接のもとになった書物</li>
-      <li><b>1919年</b>アーサー・アヴァロン(ジョン・ウッドロフ)『蛇の力』で、チャクラの体系が英語圏に紹介される</li>
-      <li><b>20世紀</b>神智学者リードビーター『チャクラ』(1927年)などを経て、虹の7色との対応が広まり、現在のイメージができあがる</li>
-    </ol>
-    <div class="eight"><p class="cap">パタンジャリの八支則</p><div><span><i>1</i>ヤマ<small>してはならないこと(非暴力・正直など)</small></span><span><i>2</i>ニヤマ<small>すすんで行うこと(清らかさ・知足など)</small></span><span><i>3</i>アーサナ<small>安定した快適な座りかた</small></span><span><i>4</i>プラーナーヤーマ<small>呼吸のコントロール</small></span><span><i>5</i>プラティヤーハーラ<small>感覚を内側へ向ける</small></span><span><i>6</i>ダーラナー<small>一点への集中</small></span><span><i>7</i>ディヤーナ<small>瞑想</small></span><span><i>8</i>サマーディ<small>三昧・心の静まりきった境地</small></span></div></div>
-  </section>
-
-  <section id="myonShop"></section>
-
-  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
-
-  <section class="about">
-    <h2>チャクラ・エネルギー図鑑について</h2>
-    <p>チャクラ(サンスクリット語で「輪」)は、インドのヨーガやタントラの伝統で語られてきた考え方で、体の中心線にそって7つのチャクラがあるとされます。チャクラごとの色を虹の7色で表すやり方は、20世紀以降に広まった比較的新しいもので、伝統的な文献では色や花びらの数、象徴が違うこともあります。ここでは、現在よく知られている一般的な対応を紹介しています。</p>
-    <p class="small">チャクラは医学的に確かめられた体の器官ではなく、心と体をととのえるためのイメージや伝統的な考え方です。瞑想は、リラックスや気分転換としてお楽しみください。体や心の不調があるときは、医師などの専門家にご相談ください。</p>
-    <div class="links"><a class="pill" href="../breath/">呼吸と瞑想のタイマー →</a><a class="pill" href="../stone/">パワーストーン図鑑 →</a><a class="pill dark" href="https://spirit.u-aim.com/category/spiritual/"><span class="en">Myon</span>心と体のふしぎを読む →</a></div>
-  </section>
-</main>
-<!--myon-footer-->
-<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../yoga/"><span class="mrel-i">ヨ</span><span><b>ヨーガ思想図鑑</b><small>八支則、ハタ・ラージャ・カルマ・バクティの道、現代のスタイル。</small></span></a><a class="mrel-c" href="../naiko/"><span class="mrel-i">功</span><span><b>仙道・内功図鑑</b><small>内丹術・気功・八段錦・站椿功、太極拳・八卦掌・形意拳。内丹の段階図。</small></span></a><a class="mrel-c" href="../yogaday/"><span class="mrel-i">朝</span><span><b>毎日のヨガ・ガイド</b><small>朝・夜・すきま3分。絵と呼吸のガイドでポーズが自動で進む。</small></span></a><a class="mrel-c" href="../tenshi/"><span class="mrel-i">翼</span><span><b>天使・大天使図鑑</b><small>ミカエル・ガブリエル・ラファエルと天使の九階級をイラストで。</small></span></a><a class="mrel-c" href="../mystic/"><span class="mrel-i">灯</span><span><b>神秘思想人物図鑑</b><small>プロティノス、ベーメ、空海、老子など東西の神秘家21人。年表つき。</small></span></a><a class="mrel-c" href="../magic/"><span class="mrel-i">魔</span><span><b>白魔術・黒魔術図鑑</b><small>自然魔術とグリモワール、黄金の夜明け団、魔女術、白と黒の歴史。</small></span></a></div><a class="mrel-q" href="../quiz/?g=11"><b>?</b><span>「神秘思想」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
-<section class="mfcta" aria-label="Myonの無料アプリ">
-  <div class="mfcta-in">
-    <p class="mfcta-en">Free Apps</p>
-    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
-    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
-    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
-  </div>
-</section>
-<footer class="site myonft">
-<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
-<div class="in f-grid">
-  <div class="f-col f-about">
-    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
-    <p class="f-motto">A little wisdom for everyday life.</p>
-    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
-    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
-  </div>
-  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
-  
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
-</div>
-<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
-</footer>
-<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
-<!--/myon-footer-->
-
-<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
-<script src="js/ads.js"></script>
-<script src="js/data.js"></script><script src="js/app.js"></script><script src="js/energy.js"></script>
+<p>「チャクラ・エネルギー図鑑」は Myon ミュオン(spirit.u-aim.com) に引っ越しました。</p>
+<p><a href="https://spirit.u-aim.com/apps/chakra/">新しいページへ移動する →</a></p>
 </body>
 </html>

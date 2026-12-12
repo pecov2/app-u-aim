@@ -3,99 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ユダヤ教図鑑｜トーラー・安息日・過越祭・シナゴーグ・カバラ｜Myon ミュオン</title>
-<meta name="description" content="ユダヤ教の教えと暮らしを学べる無料の図鑑。唯一の神、トーラーとタルムード、安息日(シャバット)、過越祭・ヨム・キプール・ハヌカ、シナゴーグとラビ、カシュルート、カバラ。基本データと年表つき。">
-<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
-<link rel="canonical" href="https://app.u-aim.com/yudaya/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+<title>ユダヤ教図鑑(引っ越しました)</title>
+<link rel="canonical" href="https://spirit.u-aim.com/apps/yudaya/">
+<script>location.replace('https://spirit.u-aim.com/apps/yudaya/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://spirit.u-aim.com/apps/yudaya/"></noscript>
+<style>body{margin:0;padding:48px 20px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;text-align:center;color:#2A2321}a{color:#E5502E;font-weight:700}</style>
 </head>
 <body>
-<header class="top">
-  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
-  <div class="ttl"><p class="kicker">Judaism</p><p class="name">ユダヤ教図鑑</p></div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-text">
-      <p class="kicker">Judaism</p>
-      <h1>ことばと記憶を、<br>受けついでいく。</h1>
-      <p class="lead">唯一の神とイスラエルの民の契約、トーラー、安息日、過越祭。<b>3000年以上にわたって受けつがれてきたユダヤ教</b>の教えと暮らしを紹介します。</p>
-      <a class="btn" href="#basic">基本を見る</a>
-    </div>
-    <div class="hero-art" id="zhero" data-icons="book,scroll,flame,star,hand,key,moon" data-bg="#3C64C8" data-label="ユダヤ教の世界"></div>
-  </section>
-
-  <section id="basic">
-    <h2 class="sec"><span class="en">Basics</span>ユダヤ教の基本</h2>
-    <div class="ktw"><table class="kt"><tbody><tr><th>信じる神</th><td>唯一の神</td></tr><tr><th>おもな聖典</th><td>ヘブライ語聖書(タナハ)・タルムード</td></tr><tr><th>祈りの場</th><td>シナゴーグ</td></tr><tr><th>聖なる日</th><td>安息日(金曜の日没〜土曜の日没)</td></tr><tr><th>信者の数</th><td>約1500万人(2020年ごろの推計)</td></tr><tr><th>おもな流れ</th><td>正統派・保守派・改革派など</td></tr></tbody></table></div>
-  </section>
-
-  <section id="gods">
-    <h2 class="sec"><span class="en">Encyclopedia</span>ユダヤ教図鑑</h2>
-    <div class="ztools"><input class="field" id="zq" type="search" placeholder="名前でさがす" aria-label="さがす"><span id="zcount"></span></div>
-    <div class="chips" id="zfilt" role="group" aria-label="しぼりこみ"></div>
-    <div class="zgrid" id="zgrid"></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Respect</span>この図鑑の読みかた</h2>
-    <div class="respect"><b>この図鑑の読みかた</b><p>ユダヤ教は、いまも世界で多くの人が大切にしている信仰です。この図鑑では、信者の人々が大切にしている教えや習慣を、「〜と信じられています」「〜とされます」という形で、できるだけ中立に紹介しています。宗派や地域、人によって考え方や実践はさまざまです。</p></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">History</span>ユダヤ教の歩み</h2>
-    <ol class="ztl" id="ztl"></ol>
-  </section>
-
-  <dialog id="dlg" aria-label="くわしい解説"><div class="dlgin"><button class="x" id="dlgX" aria-label="閉じる">×</button><div id="dlgBody"></div></div></dialog>
-
-  <section id="myonShop"></section>
-
-  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
-
-  <section class="about">
-    <h2>ユダヤ教図鑑について</h2>
-    <p>ユダヤ教の教え・聖典・祭り・歴史を紹介する図鑑です。特定の宗派や団体の公式のものではありません。年代や人数は広く知られた資料にもとづく概数で、資料によって異なります。ユダヤ教の流れによって、律法の守り方には大きなちがいがあります。</p>
-    <div class="links"><a class="pill" href="../shukyo/">世界の宗教図鑑 →</a><a class="pill" href="../kabbala/">カバラ図鑑 →</a><a class="pill" href="../kirisuto/">キリスト教図鑑 →</a><a class="pill dark" href="https://spirit.u-aim.com/category/philosophy/"><span class="en">Myon</span>哲学・思想の記事を読む →</a></div>
-  </section>
-</main>
-<!--myon-footer-->
-<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../kabbala/"><span class="mrel-i">樹</span><span><b>生命の樹図鑑</b><small>カバラの10のセフィラと22のパス、4つの世界をたどる。</small></span></a><a class="mrel-c" href="../tenshi/"><span class="mrel-i">翼</span><span><b>天使・大天使図鑑</b><small>ミカエル・ガブリエル・ラファエルと天使の九階級をイラストで。</small></span></a><a class="mrel-c" href="../kirisuto/"><span class="mrel-i">キ</span><span><b>キリスト教図鑑</b><small>イエス・キリスト、聖書、三位一体、十字架と復活、クリスマスとイースター、3つの流れ。</small></span></a><a class="mrel-c" href="../isuramu/"><span class="mrel-i">イ</span><span><b>イスラム教図鑑</b><small>アッラー、ムハンマド、クルアーン、六信五行、ラマダーン、メッカ巡礼、スンナ派とシーア派。</small></span></a><a class="mrel-c" href="../hindukyo/"><span class="mrel-i">ヒ</span><span><b>ヒンドゥー教図鑑</b><small>ダルマ・カルマ・輪廻と解脱、ヴィシュヌ派とシヴァ派、プージャー、ディーワーリー、ガンジス川。</small></span></a><a class="mrel-c" href="../bukkyo/"><span class="mrel-i">仏</span><span><b>仏教の教え図鑑</b><small>ブッダの生涯、四諦と八正道、縁起、無常と無我、中道、上座部・大乗・日本の宗派。</small></span></a></div><a class="mrel-q" href="../quiz/?g=9"><b>?</b><span>「世界の宗教」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
-<section class="mfcta" aria-label="Myonの無料アプリ">
-  <div class="mfcta-in">
-    <p class="mfcta-en">Free Apps</p>
-    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
-    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
-    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
-  </div>
-</section>
-<footer class="site myonft">
-<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
-<div class="in f-grid">
-  <div class="f-col f-about">
-    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
-    <p class="f-motto">A little wisdom for everyday life.</p>
-    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
-    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
-  </div>
-  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
-  
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
-</div>
-<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
-</footer>
-<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
-<!--/myon-footer-->
-
-<script src="../myon-shop/shop.js?v=e2e78483"></script>
-<script src="js/ads.js"></script>
-<script src="js/data.js"></script><script src="../myon-zukan/zukan.js?v=112ff2a6"></script>
+<p>「ユダヤ教図鑑」は Myon ミュオン(spirit.u-aim.com) に引っ越しました。</p>
+<p><a href="https://spirit.u-aim.com/apps/yudaya/">新しいページへ移動する →</a></p>
 </body>
 </html>

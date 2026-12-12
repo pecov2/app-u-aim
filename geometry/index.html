@@ -3,98 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>神聖幾何学図鑑｜フラワー・オブ・ライフ・メタトロンキューブ・マカバ・黄金比｜Myon ミュオン</title>
-<meta name="description" content="フラワー・オブ・ライフ、シード・オブ・ライフ、メタトロンキューブ、マカバ、シュリ・ヤントラなど神聖幾何学のシンボルを、描かれていく図で紹介する無料の図鑑。回転するプラトン立体と5つの元素、黄金比とひまわりの黄金角も。">
-<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
-<link rel="canonical" href="https://app.u-aim.com/geometry/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+<title>神聖幾何学図鑑(引っ越しました)</title>
+<link rel="canonical" href="https://spirit.u-aim.com/apps/geometry/">
+<script>location.replace('https://spirit.u-aim.com/apps/geometry/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://spirit.u-aim.com/apps/geometry/"></noscript>
+<style>body{margin:0;padding:48px 20px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;text-align:center;color:#2A2321}a{color:#E5502E;font-weight:700}</style>
 </head>
 <body>
-<header class="top">
-  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
-  <div class="ttl"><p class="kicker">Sacred Geometry</p><p class="name">神聖幾何学図鑑</p></div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-text">
-      <p class="kicker">Sacred Geometry</p>
-      <h1>円と線にひそむ、<br>宇宙のかたち。</h1>
-      <p class="lead">神聖幾何学は、円や三角形、正多面体などの形に、宇宙や生命の秩序を見いだす考えかた。<b>フラワー・オブ・ライフ、メタトロンキューブ、マカバ、プラトン立体、黄金比</b>を、動く図で見ていきましょう。</p>
-    </div>
-    <div class="hero-art"><svg viewBox="0 0 360 360" role="img" aria-label="重なりあう円の神聖幾何学模様のイラスト">
-<circle cx="180" cy="180" r="160" fill="#33305A"/><g class="spin" style="transform-origin:180px 180px"><circle cx="180.0" cy="180.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="240.0" cy="180.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="210.0" cy="232.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="150.0" cy="232.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="120.0" cy="180.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="150.0" cy="128.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="210.0" cy="128.0" r="60" fill="none" stroke="#F5D66D" stroke-width="3"/><circle cx="180" cy="180" r="120" fill="none" stroke="#F5D66D" stroke-width="4"/>
-<path d="M180 70l95 165H85Z M180 290L85 125h190Z" fill="none" stroke="#F5C2D6" stroke-width="3" stroke-linejoin="round"/></g>
-<circle cx="180" cy="180" r="8" fill="#E5502E"/><path class="tw" d="M60 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/></svg></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Symbols</span>神聖幾何学のシンボル</h2>
-    <div class="chips" id="gbtn" role="group" aria-label="図形をえらぶ"></div>
-    <div class="gw"><div class="gs" id="gsvg"></div><div class="gi" id="ginfo" aria-live="polite"></div></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Platonic Solids</span>プラトン立体と5つの元素</h2>
-    <p class="note">すべての面が同じ正多角形でできた立体は、5種類しかありません。古代ギリシャの哲学者プラトンは『ティマイオス』で、これらを世界をつくる元素に結びつけました。</p>
-    <div class="solids" id="solids"></div>
-  </section>
-
-  <section>
-    <h2 class="sec"><span class="en">Golden Ratio</span>黄金比と自然のかたち</h2>
-    <div class="gr">
-      <div><svg id="spiral" viewBox="0 0 300 230" role="img" aria-label="黄金長方形と黄金らせんの図"></svg><p><b>黄金比 1 : 1.618…</b>  長方形から正方形を切りとっても、残りがまた同じ比率の長方形になる、ふしぎな比率。正方形に四分円を描きつなぐと「黄金らせん」が現れます。1, 1, 2, 3, 5, 8, 13…と前の2つを足していくフィボナッチ数列も、となりの数の比が黄金比に近づいていきます。</p></div>
-      <div><svg id="sun" viewBox="0 0 300 300" role="img" aria-label="ひまわりの種の並びの図"></svg><label class="ang">種を並べる角度 <input type="range" id="angle" min="130" max="145" step="0.1" value="137.5"> <b id="angv"></b></label><p>ひまわりの種は、ひとつずつ約<b>137.5°(黄金角)</b>ずつずれて並ぶことで、すき間なく、むだなく詰まっています。角度を少し変えると、とたんにすき間ができるのを確かめてみてください。</p></div>
-    </div>
-    <p class="note">黄金比はパルテノン神殿やモナ・リザ、オウムガイの殻にもある、とよくいわれますが、実際に測るとぴったりではないものも多く、研究者のあいだでも意見が分かれています。ひまわりやパイナップルの並びのように、はっきり確かめられている例もあります。</p>
-  </section>
-
-  <section id="myonShop"></section>
-
-  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
-
-  <section class="about">
-    <h2>神聖幾何学図鑑について</h2>
-    <p>神聖幾何学(セイクリッド・ジオメトリー)は、古代の宗教建築や美術に使われてきた幾何学的な形に、宇宙や生命の秩序を読みとる考えかたです。図形の名前や意味づけの多くは、20世紀後半のニューエイジ思想のなかで広まりました。図形そのものの性質(プラトン立体が5種類しかないこと、黄金角とひまわりの並びなど)は数学で確かめられていますが、それに霊的な力があるという考えは、科学的に確かめられたものではありません。</p>
-    <div class="links"><a class="pill" href="../kabbala/">生命の樹図鑑 →</a><a class="pill" href="../frequency/">波動・周波数図鑑 →</a><a class="pill dark" href="https://spirit.u-aim.com/category/science/"><span class="en">Myon</span>宇宙と科学の記事を読む →</a></div>
-  </section>
-</main>
-<!--myon-footer-->
-<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../akashic/"><span class="mrel-i">録</span><span><b>アカシックレコード</b><small>宇宙の記録の思想と、魂の図書館の問いかけワーク・誘導瞑想。</small></span></a><a class="mrel-c" href="../pastlife/"><span class="mrel-i">廻</span><span><b>前世・カルマ診断</b><small>輪廻とカルマの思想、前世のイメージ診断、人生のテーマのワーク。</small></span></a><a class="mrel-c" href="../frequency/"><span class="mrel-i">音</span><span><b>波動・周波数図鑑</b><small>ソルフェジオ周波数や432Hzを鳴らして、物理と解釈を分けて学ぶ。</small></span></a><a class="mrel-c" href="../divine/"><span class="mrel-i">対</span><span><b>神聖な男性性・女性性</b><small>陰陽・シヴァとシャクティ・アニマとアニムスと、バランスチェック。</small></span></a><a class="mrel-c" href="../twinray/"><span class="mrel-i">双</span><span><b>ツインレイ図鑑</b><small>ツインレイ・ツインソウル・ソウルメイトの違いと、出会いから統合までの7段階。</small></span></a><a class="mrel-c" href="../starseed/"><span class="mrel-i">宙</span><span><b>スターシード診断</b><small>10の質問で、あなたの魂のふるさとの星を診断。プレアデス・シリウスほか。</small></span></a></div><a class="mrel-q" href="../quiz/?g=12"><b>?</b><span>「ニューエイジ」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
-<section class="mfcta" aria-label="Myonの無料アプリ">
-  <div class="mfcta-in">
-    <p class="mfcta-en">Free Apps</p>
-    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
-    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
-    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
-  </div>
-</section>
-<footer class="site myonft">
-<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
-<div class="in f-grid">
-  <div class="f-col f-about">
-    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
-    <p class="f-motto">A little wisdom for everyday life.</p>
-    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
-    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
-  </div>
-  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
-  
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
-</div>
-<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
-</footer>
-<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
-<!--/myon-footer-->
-
-<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
-<script src="js/ads.js"></script>
-<script src="js/app.js"></script>
+<p>「神聖幾何学図鑑」は Myon ミュオン(spirit.u-aim.com) に引っ越しました。</p>
+<p><a href="https://spirit.u-aim.com/apps/geometry/">新しいページへ移動する →</a></p>
 </body>
 </html>

@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){var o=document.getElementById('bdj');if(o&&window.BDJ)o.innerHTML=window.BDJ.map(function(b){return '<li><div><b>'+b[0]+'</b><span>'+b[1]+'</span></div></li>';}).join('');});
