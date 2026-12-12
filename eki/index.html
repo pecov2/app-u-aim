@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>易占い・易経｜コインで六十四卦をたてる無料の易｜Myon ミュオン</title>
+<meta name="description" content="3枚のコインを6回なげて、易経の六十四卦で占う無料の易占いアプリ。本卦・変爻・之卦の読み方と、64卦それぞれの意味とアドバイス、八卦の一覧つき。">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
+<link rel="canonical" href="https://app.u-aim.com/eki/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+</head>
+<body>
+<header class="top">
+  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
+  <div class="ttl"><p class="kicker">I Ching</p><p class="name">易経・易占い</p></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">I Ching</p>
+      <h1>3枚のコインで、<br>易をたてる。</h1>
+      <p class="lead">知りたいことを心に思いうかべて、コインを6回なげます。陰と陽の6本の線(爻)から、六十四卦のうちのひとつと、<b>変爻・之卦</b>まで読みとく易占いです。</p>
+      <form class="qform" id="qform"><label for="q" class="vh">占いたいこと</label><input id="q" class="field" maxlength="60" placeholder="占いたいこと(任意・例: 新しい仕事を始めてよい？)"></form>
+      <div class="cast"><div class="coins" id="coins" aria-hidden="true"></div><div class="btns"><button class="btn" id="one">コインをなげる(1/6)</button><button class="btn btn-ghost" id="all">6回まとめて</button><button class="btn btn-ghost" id="reset" hidden>はじめから</button></div><p class="msg" id="msg" aria-live="polite"></p></div>
+    </div>
+    <div class="hero-art"><div class="build" id="build" aria-live="polite"></div></div>
+  </section>
+
+  <section id="res" class="res" hidden aria-live="polite"></section>
+
+  <section>
+    <h2 class="sec"><span class="en">Eight trigrams</span>八卦(はっか)</h2>
+    <p class="note">陰(- -)と陽(―)の線を3本重ねると8通りの「八卦」ができます。八卦を上下に2つ重ねた6本の線が、六十四卦です。</p>
+    <div class="tris" id="tris"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">64 Hexagrams</span>六十四卦の一覧</h2>
+    <p class="note">縦が下の卦(内卦)、横が上の卦(外卦)です。選ぶと意味が見られます。</p>
+    <div class="gridwrap"><div class="h64" id="h64"></div></div>
+    <div class="hinfo" id="hinfo" hidden></div>
+  </section>
+
+  <section id="myonShop"></section>
+  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
+
+  <section class="about">
+    <h2>易占いについて</h2>
+    <p>『易経』は、古代中国で生まれた占いと思想の書で、儒教の経典「四書五経」のひとつです。陰(- -)と陽(―)の線を6本重ねた六十四卦で、自然や人の世の移り変わりを表します。「易」には「変わる」という意味があり、変化のなかでどう生きるかを考えるための知恵として、長く読みつがれてきました。</p>
+    <p>このアプリでは、3枚のコインを6回なげる「擲銭法(てきせんほう)」で卦をたてます。表を3、裏を2として3枚の合計が6なら老陰(変わる陰)、7なら少陽、8なら少陰、9なら老陽(変わる陽)です。変わる線(変爻)は反対になり、もうひとつの卦(之卦)が生まれます。卦の意味とアドバイスは、Myon がやさしい言葉でまとめたものです。爻ごとの古典のことば(爻辞)は、入門書などでぜひ味わってみてください。</p>
+    <div class="links"><a class="pill" href="../inyou/">陰陽五行図鑑 →</a><a class="pill" href="../roushi/">老子のことば →</a><a class="pill dark" href="https://spirit.u-aim.com/category/philosophy/"><span class="en">Myon</span>東洋の知恵を読む →</a></div>
+  </section>
+</main>
+<!--myon-footer-->
+<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../tesou/"><span class="mrel-i">掌</span><span><b>手相のてならい</b><small>手のひらの図で線と丘を学び、クイズで復習。</small></span></a><a class="mrel-c" href="../angel/"><span class="mrel-i">111</span><span><b>エンジェルナンバー辞典</b><small>よく見る数字の意味を、恋愛・仕事・お金のヒントつきで。</small></span></a><a class="mrel-c" href="../runes/"><span class="mrel-i">ᚠ</span><span><b>ルーン文字図鑑</b><small>古フサルク24文字の意味、ルーンを引く、名前をルーンで書く。</small></span></a><a class="mrel-c" href="../ninso/"><span class="mrel-i">相</span><span><b>人相学図鑑</b><small>額・眉・目・鼻・口の読みかた、三停と十二宮。タップできる顔の地図。</small></span></a><a class="mrel-c" href="../fengshui/"><span class="mrel-i">風</span><span><b>風水図鑑</b><small>八卦と方位の羅盤、四神相応、玄関と寝室。気の流れチェックつき。</small></span></a><a class="mrel-c" href="../kaso/"><span class="mrel-i">家</span><span><b>家相診断</b><small>鬼門・裏鬼門、張りと欠け。間取りを入れて簡易チェック。</small></span></a></div><a class="mrel-q" href="../quiz/"><b>?</b><span>Myonクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
+<section class="mfcta" aria-label="Myonの無料アプリ">
+  <div class="mfcta-in">
+    <p class="mfcta-en">Free Apps</p>
+    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
+    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
+    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
+  </div>
+</section>
+<footer class="site myonft">
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
+<div class="in f-grid">
+  <div class="f-col f-about">
+    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">A little wisdom for everyday life.</p>
+    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+  </div>
+  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
+  
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</footer>
+<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
+<!--/myon-footer-->
+
+<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
+<script src="js/ads.js"></script>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>
