@@ -1,0 +1,12 @@
+.mwrap { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:14px; }
+#map { height:560px; border:3px solid var(--ink,#2A2321); border-radius:24px; z-index:0; }
+.mside { display:flex; flex-direction:column; gap:8px; min-height:0; }
+.mside input { font:inherit; font-size:15px; padding:10px 14px; border:2px solid var(--ink,#2A2321); border-radius:999px; }
+.mbtns { display:flex; gap:6px; flex-wrap:wrap; } .mbtns button { flex:1 1 auto; padding:8px 10px; border:2px solid var(--ink,#2A2321); border-radius:999px; background:#fff; font:700 13px var(--bd,sans-serif); cursor:pointer; }
+#mcount { font-weight:900; font-size:13px; color:var(--mute,#6f6662); }
+#mlist { list-style:none; margin:0; padding:0; max-height:420px; overflow:auto; border:2px solid var(--ink,#2A2321); border-radius:18px; background:#fff; }
+#mlist li { border-bottom:1px solid #eee; } #mlist button { display:grid; grid-template-columns:14px 1fr; gap:2px 8px; width:100%; padding:9px 12px; border:0; background:none; text-align:left; font:inherit; cursor:pointer; } #mlist button:hover { background:#FBF1CC; } #mlist i { grid-row:1/3; align-self:center; width:12px; height:12px; border-radius:50%; border:1.5px solid #2A2321; } #mlist b { font-size:14px; } #mlist small { font-size:11px; color:#6f6662; } #mlist .none { padding:12px; }
+.mchips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; } .mchip { display:flex; align-items:center; gap:6px; padding:6px 12px; border:2px solid var(--ink,#2A2321); border-radius:999px; background:#fff; font:700 13px var(--bd,sans-serif); opacity:.4; cursor:pointer; } .mchip.on { opacity:1; } .mchip i { width:12px; height:12px; border-radius:50%; border:1.5px solid #2A2321; }
+.mpin span { display:block; width:18px; height:18px; border-radius:50%; border:2.5px solid #2A2321; box-shadow:0 2px 4px rgba(0,0,0,.3); }
+.mpop b { display:block; font-size:16px; margin-top:6px; } .mpop small { color:#6f6662; } .mpop p { margin:6px 0; font-size:13px; line-height:1.6; } .mpop .msub { font-weight:700; color:#E5502E; } .mpop .mf i { font-style:normal; font-weight:900; margin-right:6px; } .mtag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:900; border:1px solid #2A2321; } .mgo { font-weight:900; font-size:12px; }
+@media (max-width:760px) { .mwrap { grid-template-columns:minmax(0,1fr); } #map { height:420px; } #mlist { max-height:300px; } }

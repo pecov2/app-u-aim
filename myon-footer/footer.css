@@ -1,0 +1,33 @@
+.mrel { margin:56px 0 0; padding:0 max(4.5vw,20px); } .mrel-in { max-width:1040px; margin:0 auto; } .mrel-en { margin:0; font:18px var(--en); color:#E5502E; } .mrel h2 { margin:2px 0 14px; font:900 clamp(20px,3vw,26px)/1.4 var(--bd); color:var(--ink); }
+.mrel-g { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .mrel-c { display:grid; grid-template-columns:48px 1fr; gap:12px; align-items:center; padding:12px 14px; border:2px solid var(--ink); border-radius:20px 16px 22px 14px; background:#fff; color:var(--ink); text-decoration:none; transition:transform .2s, box-shadow .2s; } .mrel-c:hover { transform:translate(-2px,-2px); box-shadow:5px 5px 0 #D985A5; } .mrel-i { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#F4EBD5; border:2px solid var(--ink); font:900 20px var(--bd); } .mrel-c b { display:block; font:900 15px var(--bd); } .mrel-c small { display:block; font-size:12px; line-height:1.6; color:#6f6662; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.mrel-q { display:flex; align-items:center; gap:14px; margin-top:12px; padding:14px 18px; border-radius:20px; background:#33305A; color:#fff; text-decoration:none; } .mrel-q > b { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--y); color:var(--ink); font:900 24px var(--bd); flex:none; } .mrel-q span { font:900 16px var(--bd); } .mrel-q small { display:block; font-weight:700; font-size:12px; color:#d9d3ef; } .mrel-q:hover { background:#E5502E; }
+@media (max-width:860px) { .mrel-g { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (max-width:520px) { .mrel-g { grid-template-columns:minmax(0,1fr); } }
+.myonft, .mfcta, .mrel { --y:#F5D66D; --p:#D985A5; --c:#F4EBD5; --ink:#2A2321; --en:"Shrikhand",Georgia,serif; --bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; }
+.favbtn { margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border:2px solid #2A2321; border-radius:999px; background:#fff; color:#2A2321; font:900 13px "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; cursor:pointer; white-space:nowrap; } .favbtn span { font-size:16px; color:#F2A33A; } .favbtn.on { background:#FBF1CC; } header.top { display:flex; align-items:center; gap:14px; }
+@media (max-width:520px) { .favbtn { padding:6px 10px; font-size:12px; } }
+.mfcta { margin:56px 0 0; padding:0 max(4.5vw,20px); }
+.mfcta-in { max-width:1040px; margin:0 auto; padding:32px 28px; border:3px solid var(--ink); border-radius:34px 28px 38px 26px; background:#FBF1CC; text-align:center; }
+.mfcta-en { margin:0; font:18px var(--en); color:#E5502E; }
+.mfcta h2 { margin:4px 0 8px; font:900 clamp(20px,3.2vw,28px)/1.4 var(--bd); color:var(--ink); }
+.mfcta p { margin:0; font-weight:700; color:#6f6662; }
+.mfcta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+.mfcta-go { display:inline-block; padding:14px 28px; border-radius:999px; background:var(--ink); color:#fff; font:900 16px var(--bd); text-decoration:none; }
+.mfcta-go:hover { background:#E5502E; }
+.mfcta-sub { display:inline-block; padding:12px 22px; border:2px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font:700 15px var(--bd); text-decoration:none; }
+.myonft { color:#f3ece4; margin-top:48px; font-family:var(--bd); }
+.myonft .f-ribbon { display:block; width:100%; height:clamp(50px,7vw,90px); margin-bottom:-2px; }
+.myonft > .f-grid { max-width:none; background:var(--ink); padding:56px max(4.5vw,20px) 36px; display:grid; grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)); gap:32px; }
+.myonft .logo { display:inline-flex; align-items:baseline; gap:10px; text-decoration:none; color:#fff; }
+.myonft .logo-en { font:38px/1 var(--en); color:var(--y); }
+.myonft .logo-ja { font:700 12px var(--bd); color:#cfc5bb; letter-spacing:.2em; }
+.myonft p { font-size:14px; line-height:1.85; margin:14px 0 0; color:#e2d9cf; }
+.myonft .small { color:#b8aca1; font-size:12px; }
+.myonft .f-motto { margin:4px 0 8px; font:18px var(--en); color:var(--y); }
+.myonft .f-col h2 { font:20px var(--en); color:var(--p); margin:0 0 12px; }
+.myonft .f-col ul { list-style:none; margin:0; padding:0; font-size:14px; }
+.myonft .f-col li { margin:7px 0; }
+.myonft .f-col a { text-decoration:none; color:#f3ece4; } .myonft .f-col a:hover { color:var(--y); }
+.myonft .f-cats .en { display:inline-block; width:7.5em; font:14px var(--en); color:var(--y); }
+.myonft .copy { background:var(--ink); text-align:center; font:15px var(--en); color:#b8aca1; margin:0; padding:20px 0 30px; border-top:1px solid #3d3431; }
+@media (max-width:1000px) { .myonft > .f-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .myonft > .f-grid { grid-template-columns:minmax(0,1fr); } .myonft .logo-en { font-size:32px; } .mfcta-in { padding:26px 18px; } }
