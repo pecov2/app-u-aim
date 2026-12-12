@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開運日カレンダー｜天赦日・一粒万倍日・寅の日・大安がひと目でわかる｜Myon ミュオン</title>
+<meta name="description" content="天赦日・一粒万倍日・大安・寅の日・巳の日・己巳の日・甲子の日・新月満月と不成就日を、月のカレンダーで確認できる無料アプリ。重なる最強開運日、次の天赦日までのカウントダウン、スマホのカレンダーへの追加にも対応。2025〜2030年。">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
+<link rel="canonical" href="https://app.u-aim.com/kaiun/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+</head>
+<body>
+<header class="top">
+  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
+  <div class="ttl"><p class="kicker">Lucky Days</p><p class="name">開運日カレンダー</p></div>
+</header>
+
+<main>
+  <section class="today" id="today" aria-live="polite"></section>
+
+  <section class="next" aria-labelledby="nh">
+    <h2 id="nh" class="sec"><span class="en">Countdown</span>次の開運日まで</h2>
+    <div class="next-grid" id="next"></div>
+  </section>
+
+  <section class="best" aria-labelledby="bh">
+    <h2 id="bh" class="sec"><span class="en">Best days</span>これからの最強開運日</h2>
+    <p class="note">この先1年で、吉日がいくつも重なる日を選びました(天赦日・一粒万倍日・寅の日・己巳の日などの重なり)。不成就日と重なる日は外しています。</p>
+    <ol class="best-list" id="best"></ol>
+  </section>
+
+  <section class="cal" aria-labelledby="ch">
+    <div class="cal-head">
+      <button class="nav" id="prev" aria-label="前の月">←</button>
+      <h2 id="ch" class="cal-title"></h2>
+      <button class="nav" id="nextm" aria-label="次の月">→</button>
+      <button class="todaybtn" id="tobtn">今月</button>
+    </div>
+    <div class="chips" id="filters" aria-label="表示する開運日"></div>
+    <div class="grid-wrap">
+      <div class="wk"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="year" aria-labelledby="yh">
+    <h2 id="yh" class="sec"><span class="en">List</span>1年分の日付を見る</h2>
+    <div class="yctl">
+      <label>種類 <select id="ytype"></select></label>
+      <label>年 <select id="yyear"></select></label>
+      <button class="btn btn-ghost" id="ics">スマホのカレンダーに追加(.ics)</button>
+    </div>
+    <p class="note" id="ycount"></p>
+    <ul class="ylist" id="ylist"></ul>
+  </section>
+
+  <section id="myonShop"></section>
+  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
+
+  <section class="guide" aria-labelledby="gh">
+    <h2 id="gh" class="sec"><span class="en">Guide</span>開運日の意味と過ごし方</h2>
+    <div class="guide-grid" id="guide"></div>
+    <p class="small">日付は、国立天文台の暦と同じ考え方(太陽と月の位置)で計算しています。開運日の意味は、昔からの暦の言い伝えです。気持ちよく過ごすためのきっかけとしてお使いください。表示できるのは2025〜2030年です。</p>
+    <div class="links">
+      <a class="pill" href="../stone-check/">お悩み別ストーン診断 →</a>
+      <a class="pill" href="../birthstone/">誕生石・星座石チェッカー →</a>
+      <a class="pill dark" href="https://spirit.u-aim.com/"><span class="en">Myon</span>暦やこころのふしぎを読む →</a>
+    </div>
+  </section>
+</main>
+<!--myon-footer-->
+<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../birthstone/"><span class="mrel-i">誕</span><span><b>誕生石・星座石チェッカー</b><small>誕生日から、誕生石・星座の石・数秘術の石がわかる。</small></span></a><a class="mrel-c" href="../stone/"><span class="mrel-i">石</span><span><b>パワーストーン図鑑</b><small>41種の石の意味を調べて、ブレスレットを組み立てる。</small></span></a><a class="mrel-c" href="../stone-check/"><span class="mrel-i">診</span><span><b>お悩み別ストーン診断</b><small>4つの質問で、いまのあなたに合う石を3つ提案。</small></span></a><a class="mrel-c" href="../kodo/"><span class="mrel-i">香</span><span><b>香道・お香図鑑</b><small>沈香・伽羅・白檀、六国五味と聞香の作法。</small></span></a><a class="mrel-c" href="../herb/"><span class="mrel-i">草</span><span><b>植物・薬草図鑑</b><small>野草・ハーブ・樹木・聖なる植物の花言葉と伝承。今月の植物も。</small></span></a><a class="mrel-c" href="../seasons/"><span class="mrel-i">候</span><span><b>七十二候図鑑</b><small>今日の季節と、旬の草花・生き物・味。約5日ごとに変わる72の季節。</small></span></a></div><a class="mrel-q" href="../quiz/"><b>?</b><span>Myonクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
+<section class="mfcta" aria-label="Myonの無料アプリ">
+  <div class="mfcta-in">
+    <p class="mfcta-en">Free Apps</p>
+    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
+    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
+    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
+  </div>
+</section>
+<footer class="site myonft">
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
+<div class="in f-grid">
+  <div class="f-col f-about">
+    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">A little wisdom for everyday life.</p>
+    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+  </div>
+  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
+  
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</footer>
+<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
+<!--/myon-footer-->
+
+<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
+<script src="js/ads.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

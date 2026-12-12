@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神社・聖地マップ｜伊勢神宮・出雲大社・伏見稲荷・熊野三山を地図で｜Myon ミュオン</title>
+<meta name="description" content="日本各地の神社と聖地を地図でたどる無料アプリ。伊勢神宮、出雲大社、伏見稲荷大社、宇佐神宮、太宰府天満宮、熊野三山、大神神社、厳島神社、宗像大社、出羽三山など、祭神・御神徳・由緒つき。稲荷・八幡・天満宮・熊野など系統別の表示や、現在地から近い順の並べかえも。">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
+<link rel="canonical" href="https://app.u-aim.com/jinjamap/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../myon-map/leaflet.css">
+<link rel="stylesheet" href="../myon-map/map.css?v=c89cb9d9">
+<link rel="icon" href="../myon-footer/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+</head>
+<body>
+<header class="top">
+  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
+  <div class="ttl"><p class="kicker">Shrine Map</p><p class="name">神社・聖地マップ</p></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">Shrine Map</p>
+      <h1>神さまに、<br>会いにいく地図。</h1>
+      <p class="lead">伊勢神宮、出雲大社、伏見稲荷、熊野三山、宗像大社。日本各地の神社と聖地を、祭神・御神徳・由緒とともに地図でたどります。<b>稲荷・八幡・天満宮・熊野など系統別に、現在地から近い順にも</b>さがせます。</p>
+      <a class="btn" href="#mapsec">地図を見る</a>
+    </div>
+    <div class="hero-art" id="zhero" data-icons="torii,mountain,fox,bird,flame,sun,wave" data-bg="#C84A3A" data-label="神社と聖地"></div>
+  </section>
+
+  <section id="mapsec">
+    <h2 class="sec"><span class="en">Map</span>神社・聖地マップ</h2>
+    <p class="note">色で神社の系統を分けています。名前をえらぶと、その場所へ移動して解説が開きます。</p>
+    <div class="mchips" id="mchips" role="group" aria-label="種類でしぼりこむ"></div>
+    <div class="mwrap"><div id="map" role="region" aria-label="地図"></div><div class="mside"><input id="mq" type="search" placeholder="名前・地名でさがす" aria-label="名前・地名でさがす"><div class="mbtns"><button type="button" id="mnear">現在地から近い順</button><button type="button" id="mrand">ランダム</button></div><span id="mcount"></span><ul id="mlist"></ul></div></div>
+    <p class="mnote">地図をクリックすると、マウスホイールで拡大・縮小できます。位置はおおよそのものです。お出かけの前に、公式の情報をご確認ください。現在地は、ボタンを押したときだけ、この端末の中で使います。</p>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">How to Visit</span>参拝の基本</h2>
+    <p class="note">くわしくは<a href="../jinja/">神社の参拝アプリ</a>へ。</p>
+    <div class="vis"><div><b>1. 鳥居の前で一礼</b><p>参道の真ん中(正中)は神さまの通り道。少し端を歩きます。</p></div><div><b>2. 手水で清める</b><p>左手、右手、口(左手で受けて)、もう一度左手の順に。</p></div><div><b>3. 二礼二拍手一礼</b><p>多くの神社の作法。出雲大社や宇佐神宮などは二礼四拍手一礼です。</p></div></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">History</span>神社の歩み</h2>
+    <ol class="ztl" id="ztl"></ol>
+  </section>
+
+  <dialog id="dlg" aria-label="くわしい解説"><div class="dlgin"><button class="x" id="dlgX" aria-label="閉じる">×</button><div id="dlgBody"></div></div></dialog>
+
+  <section id="myonShop"></section>
+
+  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
+
+  <section class="about">
+    <h2>神社・聖地マップについて</h2>
+    <p>日本各地の代表的な神社と聖地を、地図で紹介するアプリです。祭神や由緒は、各神社の伝えや一般的な説明にもとづく概要で、地図上の位置はおおよそのものです。参拝の時間や祭事などは、各神社の公式の情報をご確認ください。地図は OpenStreetMap を使っています。</p>
+    <div class="links"><a class="pill" href="../kami/">日本の神さま図鑑 →</a><a class="pill" href="../shinshi/">神使・眷属図鑑 →</a><a class="pill dark" href="https://spirit.u-aim.com/category/mythology/"><span class="en">Myon</span>神話の記事を読む →</a></div>
+  </section>
+</main>
+<!--myon-footer-->
+<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../shintoshiso/"><span class="mrel-i">清</span><span><b>神道の教え図鑑</b><small>八百万の神、清き明き心、中今、むすび、祓いと祭り、神道と自然。</small></span></a><a class="mrel-c" href="../seichimap/"><span class="mrel-i">聖</span><span><b>世界の聖地マップ</b><small>アンコール・ワット、エルサレム、ストーンヘンジ、マチュピチュ。世界の寺院・遺跡・聖山。</small></span></a><a class="mrel-c" href="../mythmap/"><span class="mrel-i">話</span><span><b>神話・文明マップ</b><small>ウルク、デルフォイ、ウプサラ、殷墟、高千穂。神話の発祥地と古代文明。</small></span></a><a class="mrel-c" href="../powermap/"><span class="mrel-i">滝</span><span><b>自然・パワースポットマップ</b><small>霊山・巨木・滝・湧水・御嶽。富士山、縄文杉、那智の滝、斎場御嶽。</small></span></a></div><a class="mrel-q" href="../quiz/?g=1"><b>?</b><span>「地図」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
+<section class="mfcta" aria-label="Myonの無料アプリ">
+  <div class="mfcta-in">
+    <p class="mfcta-en">Free Apps</p>
+    <h2>Myonの無料アプリは、ぜんぶで128種類。</h2>
+    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
+    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
+  </div>
+</section>
+<footer class="site myonft">
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
+<div class="in f-grid">
+  <div class="f-col f-about">
+    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">A little wisdom for everyday life.</p>
+    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+  </div>
+  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
+  
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(128) →</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</footer>
+<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
+<!--/myon-footer-->
+
+<script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
+<script src="js/ads.js"></script>
+<script src="js/data.js"></script><script src="../myon-zukan/zukan.js?v=112ff2a6"></script><script src="../myon-map/leaflet.js"></script><script src="../myon-map/map.js?v=c89cb9d9"></script>
+</body>
+</html>

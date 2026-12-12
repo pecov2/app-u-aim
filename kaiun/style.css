@@ -1,0 +1,161 @@
+/* 開運日カレンダー — Myon(spirit.u-aim.com)と同じデザイン */
+:root{
+  --y:#F5D66D;--o:#E87950;--p:#D985A5;--g:#78966B;--lav:#DCCFF6;--red:#E5502E;--blue:#3C64C8;
+  --ink:#2A2321;--mute:#6f6662;--soft:#F6F3EE;--line:#e6e0d8;
+  --en:"Shrikhand",Georgia,serif;--bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --blob:46% 54% 42% 58% / 55% 44% 56% 45%;--blob2:30px 20px 34px 22px / 24px 32px 20px 30px}
+* { box-sizing:border-box; min-width:0; }
+[hidden] { display:none !important; }
+body { margin:0; background:#fff; color:var(--ink); line-height:1.8; font-family:var(--bd); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+[tabindex="-1"]:focus { outline:none; }
+
+.small { font-size:13px; color:var(--mute); }
+.en { font-family:var(--en); font-weight:400; }
+.kicker { margin:0 0 6px; font:20px/1.1 var(--en); color:var(--red); }
+
+.top { display:flex; align-items:center; gap:18px; max-width:1080px; margin:0 auto; padding:18px 20px 0; flex-wrap:wrap; }
+.top .back { color:var(--mute); text-decoration:none; font-size:13px; font-weight:700; white-space:nowrap; padding:6px 12px; border-radius:999px; background:var(--soft); }
+.top .back:hover { color:var(--ink); background:var(--lav); }
+.ttl .kicker { margin:0; font-size:18px; }
+.ttl .name { margin:2px 0 0; font:900 20px/1.3 var(--bd); }
+
+main { max-width:1080px; margin:0 auto; padding:24px 20px 56px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 30px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; font:700 16px var(--bd); text-decoration:none; transition:transform .25s cubic-bezier(.3,1.6,.5,1), background .2s; }
+.btn:hover { transform:translateY(-3px) rotate(-1.5deg); background:var(--red); border-color:var(--red); }
+.btn-ghost { background:#fff; color:var(--ink); }
+.btn-ghost:hover { background:var(--y); border-color:var(--ink); }
+.linkbtn { border:0; background:none; padding:0; text-decoration:underline; font-weight:700; color:var(--ink); }
+
+.muted { color:var(--mute); font-size:14px; }
+.note { font-size:14px; color:#4a423e; margin:-6px 0 14px; }
+.sec { font:900 clamp(21px,2.8vw,28px)/1.4 var(--bd); margin:0 0 14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.sec .en { font-size:20px; color:var(--red); }
+section + section { margin-top:clamp(40px,6vw,72px); }
+.bdg { display:inline-flex; align-items:center; padding:2px 10px; border-radius:999px; background:var(--c); color:var(--f); font-size:12.5px; font-weight:900; line-height:1.6; white-space:nowrap; }
+
+/* 今日 */
+.today { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(16px,4vw,44px); align-items:center; padding:clamp(24px,4vw,40px); background:var(--lav); border-radius:48% 52% 44% 56% / 26% 30% 70% 74%; border-radius:40px 28px 46px 30px / 32px 44px 28px 40px; }
+.t-big { margin:0; display:flex; align-items:baseline; gap:10px; }
+.t-big .en { font-size:clamp(56px,9vw,96px); line-height:1; color:var(--ink); }
+.t-w { font:900 22px var(--bd); padding:2px 12px; border-radius:999px; background:#fff; }
+.t-sub { margin:6px 0 0; font-size:13px; font-weight:700; color:#4a423e; }
+.t-ro { margin:0 0 10px; font:900 26px var(--bd); display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.hol, .sk { font-size:13px; padding:2px 10px; border-radius:999px; background:#fff; }
+.hol { color:var(--red); }
+.t-b { margin:0 0 10px; display:flex; flex-wrap:wrap; gap:6px; }
+.t-b .bdg { font-size:15px; padding:4px 14px; }
+.t-d { margin:0; font-size:15px; color:#3d3532; }
+.t-warn { margin:8px 0 0; font-size:13px; font-weight:700; color:var(--mute); }
+
+/* 次の開運日 */
+.next-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.nx { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:16px; border:0; border-radius:var(--blob2); background:var(--c); color:var(--f); text-align:left; transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+.nx:hover { transform:translateY(-4px) rotate(-1deg); }
+.nx-n { font-weight:900; font-size:14px; }
+.nx-d { font-size:13px; font-weight:700; } .nx-d b { font:34px/1.1 var(--en); margin:0 2px; }
+.nx-k { font-size:12px; opacity:.85; }
+
+/* 最強開運日 */
+.best-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:10px; }
+.bl { width:100%; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px 20px; border:2px solid var(--ink); border-radius:24px; background:#fff; text-align:left; box-shadow:5px 5px 0 var(--y); transition:transform .2s; }
+.bl:hover { transform:translateY(-3px); }
+.bl-d { font:900 18px var(--bd); }
+.bl-b { display:flex; flex-wrap:wrap; gap:5px; }
+
+/* カレンダー */
+.cal-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+.cal-title { font:900 clamp(22px,3vw,30px) var(--bd); margin:0 6px; display:flex; align-items:baseline; gap:12px; }
+.cal-title .en { font-size:30px; color:var(--red); }
+.nav { width:46px; height:46px; border-radius:50%; border:2px solid var(--ink); background:#fff; font-weight:900; }
+.nav:hover:not(:disabled) { background:var(--y); } .nav:disabled { opacity:.3; cursor:default; }
+.todaybtn { margin-left:auto; min-height:40px; padding:0 18px; border:0; border-radius:999px; background:var(--soft); font-weight:700; }
+.todaybtn:hover { background:var(--lav); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.chip { min-height:36px; padding:0 14px; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--mute); font-size:13px; font-weight:700; transition:background .2s; }
+.chip.on { background:var(--c); color:var(--f); border-color:var(--c); }
+.wk, .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+.wk span { text-align:center; font-size:12px; font-weight:900; color:var(--mute); padding-bottom:4px; }
+.wk span:first-child { color:var(--red); } .wk span:last-child { color:var(--blue); }
+.cell { position:relative; min-height:108px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:8px; border:0; border-radius:16px; background:var(--soft); text-align:left; transition:transform .2s, box-shadow .2s; }
+.cell.nil { background:transparent; }
+.cell.out { color:var(--line); }
+.cell:hover:not(.nil) { transform:translateY(-2px); box-shadow:0 0 0 2px var(--ink); }
+.cell.today { background:#FBF1CC; }
+.cell.strong { background:#F5C2D6; }
+.cell.tensha { background:#FCD9CF; }
+.cell.sel { box-shadow:0 0 0 3px var(--ink); }
+.cd { font:20px/1 var(--en); } .cd.sun { color:var(--red); } .cd.sat { color:var(--blue); }
+.cr { font-size:11px; font-weight:700; color:var(--mute); }
+.cb { display:flex; flex-wrap:wrap; gap:3px; margin-top:2px; }
+.cb .bdg { font-size:10.5px; padding:0 6px; }
+.dots { display:none; gap:3px; flex-wrap:wrap; margin-top:auto; }
+.dots i { width:7px; height:7px; border-radius:50%; box-shadow:0 0 0 1px rgba(42,35,33,.25); }
+.detail { margin-top:16px; padding:22px 24px; background:#fff; border:2px solid var(--ink); border-radius:24px; box-shadow:6px 6px 0 var(--lav); }
+.dt-date { margin:0; font:900 22px var(--bd); }
+.dt-sub { margin:2px 0 12px; font-size:13px; font-weight:700; color:var(--mute); }
+.dt-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:10px; }
+.dt-item { padding:14px 16px; border-radius:18px; background:var(--soft); border-left:6px solid var(--c); }
+.dt-item p { margin:8px 0 0; font-size:14px; }
+.gd b, .bd b { display:inline-block; margin-right:8px; font-size:12px; padding:0 8px; border-radius:6px; background:#fff; }
+.bd { color:#7a3b2e; }
+
+/* 1年分 */
+.yctl { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
+.yctl label { font-size:13px; font-weight:900; display:flex; align-items:center; gap:8px; }
+.yctl select { min-height:46px; padding:0 14px; font:700 15px var(--bd); border:2px solid var(--ink); border-radius:999px; background:#fff; }
+.yctl .btn { min-height:46px; font-size:14px; padding:0 20px; }
+.ylist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:8px; }
+.yl { width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:10px 14px; border:0; border-radius:16px; background:var(--soft); text-align:left; font-weight:700; font-size:14px; }
+.yl:hover { background:var(--lav); }
+.yl.past { opacity:.5; }
+.yo { font-size:12px; color:var(--mute); }
+.yb { display:flex; gap:3px; flex-wrap:wrap; } .yb .bdg { font-size:10.5px; padding:0 6px; }
+
+/* 解説 */
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:12px; margin-bottom:18px; }
+.gi { padding:18px 20px; background:var(--soft); border-radius:var(--blob2); border-top:8px solid var(--c); }
+.gi h3 { margin:0 0 6px; font:900 18px var(--bd); } .gi h3 small { margin-left:8px; font-size:12px; color:var(--mute); }
+.gi p { margin:6px 0 0; font-size:14px; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+
+@media (max-width:980px) { .next-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:640px) {
+  .today { grid-template-columns:minmax(0,1fr); }
+  .next-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cell { min-height:68px; padding:6px 4px; align-items:center; border-radius:12px; }
+  .cb, .cr { display:none; }
+  .dots { display:flex; justify-content:center; }
+  .cd { font-size:17px; }
+  .wk, .grid { gap:4px; }
+}
+
+.ad { margin:28px 0; } .ad-label { font-size:11px; color:var(--mute); margin-bottom:4px; }
+.about { margin-top:56px; padding:28px clamp(20px,4vw,40px); background:var(--soft); border-radius:32px 24px 36px 26px / 26px 34px 24px 32px; font-size:14px; }
+.about h2 { font:900 17px var(--bd); margin:0 0 6px; }
+.about p { margin:0 0 10px; color:#3d3532; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.pill { display:inline-flex; align-items:baseline; gap:10px; padding:10px 20px; border-radius:999px; background:#fff; border:2px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:700; transition:background .2s, transform .2s; }
+.pill:hover { background:var(--y); transform:translateY(-2px); }
+.pill.dark { background:var(--ink); color:#fff; }
+.pill.dark .en { color:var(--y); font-size:18px; }
+.pill.dark:hover { background:var(--red); border-color:var(--red); }
+
+@media (max-width:760px) {
+  .start { grid-template-columns:minmax(0,1fr); min-height:0; }
+  .start-art { max-width:320px; margin:0 auto; }
+  .opts, .opts.colors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .opts { grid-template-columns:minmax(0,1fr); }
+  .ri { grid-template-columns:64px minmax(0,1fr); gap:14px; padding:20px 18px; }
+  .res-acts .btn { flex:1 1 100%; }
+}
+.guide { margin-top:clamp(40px,6vw,72px); }
+
+/* Myon のロゴ(ヘッダー左) */
+.myon-logo { display:inline-flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); }
+.myon-logo .ml-en { font:34px/1 var(--en); }
+.myon-logo .ml-ja { font:700 11px var(--bd); color:var(--mute); letter-spacing:.2em; }
+.myon-logo:hover .ml-en { color:var(--red); }
