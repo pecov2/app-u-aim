@@ -62,10 +62,11 @@
     ctx.font = '500 10px "JetBrains Mono",monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     const raw = (hi - lo) / 6, p10 = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p10;
     const tick = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p10;
+    const tagY = Y(C[n - 1][3]);
     for (let v = Math.ceil(lo / tick) * tick; v < hi; v += tick) {
       const y = Math.round(Y(v)) + 0.5;
       ctx.strokeStyle = 'rgba(241,232,212,.045)'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W - padR, y); ctx.stroke();
-      if (o.axis !== false) { ctx.fillStyle = 'rgba(241,232,212,.32)'; ctx.fillText(v.toFixed(1), W - padR + 8, y); }
+      if (o.axis !== false && Math.abs(y - tagY) > 13) { ctx.fillStyle = 'rgba(241,232,212,.32)'; ctx.fillText(v.toFixed(1), W - padR + 8, y); }
     }
     for (let i = 0; i < n; i += 12) {
       const x = Math.round(X(i)) + 0.5;
@@ -160,14 +161,14 @@
     ctx.fillStyle = '#c98a1c'; ctx.beginPath(); const bw = cw * 0.16, bh = lh * 1.15;
     if (ctx.roundRect) ctx.roundRect(x0, by, bw, bh, bh / 2); else ctx.rect(x0, by, bw, bh); ctx.fill();
     // image block (right .382), golden proportioned
-    const iw = x1 - split, ih = Math.min(area * 0.62, iw * PHI);
-    const g = ctx.createLinearGradient(split, top, x1, top + ih); g.addColorStop(0, '#2b2219'); g.addColorStop(1, '#6b4a24');
-    ctx.fillStyle = g; ctx.fillRect(split, top, iw, ih);
-    ctx.fillStyle = 'rgba(246,210,122,.85)'; ctx.beginPath(); ctx.arc(split + iw * 0.62, top + ih * 0.38, Math.min(iw, ih) * 0.12, 0, Math.PI * 2); ctx.fill();
+    const ih = Math.min(area * 0.66, (x1 - split) * PHI), iw = ih / PHI, ix = x1 - iw;
+    const g = ctx.createLinearGradient(ix, top, x1, top + ih); g.addColorStop(0, '#2b2219'); g.addColorStop(1, '#6b4a24');
+    ctx.fillStyle = g; ctx.fillRect(ix, top, iw, ih);
+    ctx.fillStyle = 'rgba(246,210,122,.85)'; ctx.beginPath(); ctx.arc(ix + iw * 0.5, top + ih * 0.382, iw * 0.16, 0, Math.PI * 2); ctx.fill();
     // card row
     const cy = top + Math.max(ih, by + bh - top) + m * 0.55, ch = H - m * 0.8 - cy;
     if (ch > 18) { const gap = cw * 0.03, w3 = (cw - 2 * gap) / 3; for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(29,25,20,.08)'; ctx.fillRect(x0 + i * (w3 + gap), cy, w3, ch); ctx.fillStyle = mid; ctx.fillRect(x0 + i * (w3 + gap) + 10, cy + 10, w3 * 0.5, 5); } }
-    return { x0, x1, top, split, img: { x: split, y: top, w: iw, h: ih }, head: { y: top + lh * 0.5 }, cardsY: cy };
+    return { x0, x1, top, split, img: { x: ix, y: top, w: iw, h: ih }, head: { y: top + lh * 0.5 }, cardsY: cy };
   }
 
   /* ---------- spiral eye of a box shape ---------- */
@@ -202,10 +203,10 @@
     if (id === 'fibext' || id === 'fibret' ) {
       const A = id === 'fibext', C = A ? CANDLES_A : CANDLES_B, sw = A ? SW_A : SW_B;
       let geo = null;
-      const paint = ctx => { geo = drawChart(ctx, W, H, C, { label: A ? 'PHI/USD · 1H' : 'PHI/USD · 4H', above: A ? 0.42 : 0.15 }); return geo; };
+      const paint = ctx => { geo = drawChart(ctx, W, H, C, { label: A ? 'PHI/USD · 1H' : 'PHI/USD · 4H', above: A ? 0.95 : 0.15 }); return geo; };
       return {
         paint, needsGeo: true,
-        settings: A ? { extLevels: [0, 0.618, 1, 1.618, 2.618] } : { retLevels: [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1] },
+        settings: A ? { extLevels: [0, 0.618, 1, 1.618] } : { retLevels: [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1] },
         steps: g => {
           const P = k => [g.X(sw[k].i), g.Y(sw[k].v) + (sw[k].low ? 3 : -3)];
           return A
@@ -376,11 +377,13 @@
     const cv = $('reelCv'); if (!cv || !E) return;
     const bar = $('reelBar'), order = TOOLS.map(t => t.id);
     bar.innerHTML = TOOLS.map(t => `<button type="button" data-t="${t.id}" aria-pressed="false" aria-label="${t.name}" title="${t.key} ${t.name}">${U ? U.svg(t.id, 17) : t.key}</button>`).join('');
-    const prog = $('reelProg');
+    const prog = $('reelProg'), sym = $('reelSym');
+    const SRC = { fibext: '<b>CHART</b> PHI/USD', fibret: '<b>CHART</b> PHI/USD', spiral: '<b>PHOTO</b> dusk.jpg', phigrid: '<b>PHOTO</b> dusk.jpg', fibcircle: '<b>PHOTO</b> dusk.jpg', grect: '<b>LAYOUT</b> lp.fig', ruler: '<b>LAYOUT</b> lp.fig' };
     const reel = new Reel(cv, {
       onScene: id => {
         const t = TOOL_BY[id];
         $('reelKey').textContent = t.key; $('reelName').textContent = t.name; $('reelHint').textContent = t.hint;
+        if (sym) sym.innerHTML = SRC[id];
         bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === id)));
       },
       onEnd: id => reel.setScene(order[(order.indexOf(id) + 1) % order.length]),
@@ -475,10 +478,10 @@
       const kind = st.cv.dataset.art;
       let shape, settings = { color: GOLD, width: 1.6, labels: true, fills: true };
       if (kind === 'trade') {
-        const g = drawChart(ctx, W, H, CANDLES_A, { axis: false, above: 0.5, below: 0.15 });
+        const g = drawChart(ctx, W, H, CANDLES_A, { axis: false, above: 0.95, below: 0.15 });
         const P = i => [g.X(SW_A[i].i), g.Y(SW_A[i].v)];
         shape = { id: 1, type: 'fibext', color: GOLD, width: 1.6, pts: [P(0), P(1), P(2)] };
-        settings.extLevels = [0, 0.618, 1, 1.618, 2.618];
+        settings.extLevels = [0, 0.618, 1, 1.618];
       } else if (kind === 'photo') {
         const bw = W * 0.92, bh = bw / PHI;
         shape = { id: 1, type: 'spiral', color: GOLD, width: 1.8, cx: W / 2, cy: H * 0.46, w: bw, h: bh, a: 0, fx: true, fy: false };
@@ -592,7 +595,11 @@
       const s0 = secs[i].offsetTop, s1 = i < secs.length - 1 ? secs[i + 1].offsetTop : document.documentElement.scrollHeight;
       const f = Math.max(0, Math.min(1, (probe - s0) / (s1 - s0)));
       const v = i < secs.length - 1 ? lerp(levels[i], levels[i + 1], f) : levels[i];
-      if (tag) { tag.textContent = v.toFixed(3); tag.style.top = (pos(v) * 100) + '%'; }
+      if (tag) {
+        tag.textContent = v.toFixed(3); tag.style.top = (pos(v) * 100) + '%';
+        const rh = rail.clientHeight || 1;
+        links.forEach((a, k) => a.classList.toggle('near', Math.abs(pos(v) - pos(levels[k])) * rh < 15));
+      }
       links.forEach((a, k) => a.classList.toggle('on', k === i));
       if (rail) rail.classList.toggle('show', y > innerHeight * 0.4);
       const id = secs[i].id; navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
