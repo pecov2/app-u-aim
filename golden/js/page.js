@@ -405,6 +405,7 @@
       onScene: id => {
         tabs.forEach(b => { const on = b.dataset.t === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
         $('toolPanel').setAttribute('aria-labelledby', 'tab-' + id);
+        if (list.scrollWidth > list.clientWidth + 2) { const b = $('tab-' + id); list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
         desc.textContent = TOOL_BY[id].desc;
       },
       onEnd: id => { if (picked) reel.setScene(id); else reel.setScene(TOOLS[(TOOLS.findIndex(t => t.id === id) + 1) % TOOLS.length].id); },
@@ -520,7 +521,7 @@
     const cv = $('chart'); if (!cv) return;
     const gl = $('guides'), sw = swings(CANDLES, PRACTICE_LEGS).slice(0, 3);
     const names = ['安値', '高値', '押し目'];
-    if (gl) gl.innerHTML = sw.map((s, i) => `<div class="guide${s.low ? '' : ' up'}">${i + 1}<span>${names[i]}</span></div>`).join('');
+    if (gl) gl.innerHTML = sw.map((s, i) => `<div class="guide${s.low ? (i === 0 ? ' side' : '') : ' up'}">${i + 1}<span>${names[i]}</span></div>`).join('');
     function draw() {
       const { ctx, W, H } = fit(cv); if (!W || !H) return;
       const g = drawChart(ctx, W, H, CANDLES, { label: 'PRACTICE / 1H', above: 0.45, below: 0.12 });
