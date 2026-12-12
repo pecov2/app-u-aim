@@ -310,6 +310,7 @@ section+section{border-top:1px solid var(--hair2)}
   .tile{position:relative;inset:auto;width:auto;height:auto;outline:0}
   .t1,.t2,.t3{grid-column:1/-1;aspect-ratio:1.618/1}
   .t3 .tcap p{display:block}
+  .t1 .tcap{padding:var(--s4) var(--s3) var(--s3)}
   .stat{aspect-ratio:1/1}
   .tiling-spiral{display:none}
   .tool-list{grid-template-columns:repeat(2,1fr)}
