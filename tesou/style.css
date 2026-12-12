@@ -1,0 +1,109 @@
+/* 手相のてならい — Myon(spirit.u-aim.com)と同じデザイン
+   白い誌面に色のかたち(ラベンダー・黄・ピンク)、英字は Shrikhand、見出しは太いゴシック。選んだ線は赤で光る */
+:root{
+  --y:#F5D66D;--o:#E87950;--p:#D985A5;--g:#78966B;--lav:#DCCFF6;--red:#E5502E;--blue:#3C64C8;
+  --ink:#2A2321;--mute:#6f6662;--soft:#F6F3EE;--rule:#e6e0d8;
+  --skin:#F2D2BC;--skin2:#E0B396;--line:#8a5a50;--acc:var(--red);
+  --en:"Shrikhand",Georgia,serif;--bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --blob:46% 54% 42% 58% / 55% 44% 56% 45%;--blob2:30px 20px 34px 22px / 24px 32px 20px 30px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 var(--bd);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--bd);font-weight:900;line-height:1.3;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.hit:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.kicker{margin:0;font:20px/1.1 var(--en);color:var(--red)}
+.en{font-family:var(--en);font-weight:400}
+
+/* ヘッダー */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:0}
+.top h1{font-size:clamp(30px,4.6vw,46px);margin-top:4px}
+.top p:not(.kicker){margin:6px 0 0;color:var(--mute)}
+.back{display:inline-flex;align-items:center;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
+.back:hover{color:var(--ink);background:var(--lav)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 22px;border:2px solid var(--ink);background:#fff;border-radius:999px;font-weight:700;transition:background .2s}
+.tabs button:hover{background:var(--lav)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.prog{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+
+/* 手の図 */
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fig{position:relative;isolation:isolate;aspect-ratio:400/540;max-height:78vh;margin:0 auto;width:100%}
+.fig::before{content:"";position:absolute;inset:4% 2% 6%;background:var(--lav);border-radius:var(--blob);z-index:-1;animation:wob 16s ease-in-out infinite}
+.fig::after{content:"";position:absolute;width:22%;aspect-ratio:1;right:0;top:8%;background:var(--y);border-radius:55% 45% 50% 50% / 45% 55% 45% 55%;z-index:-1}
+@keyframes wob{50%{border-radius:55% 45% 52% 48% / 45% 56% 44% 55%}}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sk{fill:var(--skin)}.cr{stroke:var(--skin2);stroke-width:1.5;fill:none;stroke-linecap:round}
+.handg{filter:drop-shadow(5px 6px 0 rgba(42,35,33,.16))}
+.handg .sk{stroke:var(--ink);stroke-width:2.5;paint-order:stroke}
+.ln{fill:none;stroke:var(--line);stroke-width:3.2;stroke-linecap:round;transition:stroke .2s,stroke-width .2s,opacity .2s}
+.hit{fill:none;stroke:transparent;stroke-width:22;stroke-linecap:round;cursor:pointer;outline:none}
+.mt{fill:var(--acc);fill-opacity:0;stroke:var(--ink);stroke-opacity:.35;stroke-dasharray:3 4;cursor:pointer;transition:fill-opacity .2s}
+.lb{font:900 12px var(--bd);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.on .lb,.lb.on{fill:var(--acc)}
+.ln.on{stroke:var(--acc);stroke-width:5.5}
+.mt.on{fill-opacity:.35;stroke:var(--acc);stroke-opacity:1;stroke-dasharray:none}
+.mode-line .mts,.mode-line .mlb{display:none}
+.mode-mount .ln{opacity:.25}.mode-mount .hits,.mode-mount .llb{display:none}
+.wrist{stroke:var(--skin2);stroke-width:1.5;fill:none}
+.hint{color:var(--mute);font-size:13px;font-weight:700;margin:10px 0 0;text-align:center}
+
+/* 解説 */
+.det{background:#FBF1CC;border-radius:var(--blob2);padding:clamp(22px,3vw,34px)}
+.det h2{font-size:clamp(28px,3.6vw,38px)}
+.det h2 small{font:700 14px var(--bd);color:var(--mute);margin-inline-start:10px}
+.det .mean{font-size:17px;font-weight:700;margin:14px 0 4px}
+.det .mean b{display:inline-block;padding:2px 12px;border-radius:999px;background:#fff;color:var(--red)}
+.det .where{color:#4a423e;margin:6px 0 0}
+.det dl{margin:18px 0 0;background:#fff;border-radius:20px;padding:4px 18px}
+.det dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.det dl div:last-child{border-bottom:0}
+.det dt{font-weight:900}.det dd{margin:0}
+.det .tip{margin:16px 0 0;font-size:14px;color:#4a423e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;transition:background .2s,transform .2s}
+.chips button:hover{background:var(--lav);transform:translateY(-2px)}
+.chips button.on{background:var(--ink);color:#fff}
+.chips button.seen::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--p);margin-inline-start:7px;vertical-align:middle}
+@media(max-width:800px){.main{grid-template-columns:minmax(0,1fr)}.fig{max-height:62vh}}
+@media(max-width:480px){.det dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* クイズ */
+.quiz{display:none}
+.qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.qgrid .fig{max-height:60vh}
+.qcount{color:var(--mute);font-size:14px;font-weight:700}
+.qq{font-size:clamp(22px,3.2vw,30px);margin:8px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:60px;padding:10px 14px;border:2px solid transparent;border-radius:var(--blob2);background:var(--soft);font-weight:900;font-size:16px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.opts button:nth-child(1){background:#EEE7FA}.opts button:nth-child(2){background:#FBF1CC}.opts button:nth-child(3){background:#FADDE7}.opts button:nth-child(4){background:#E5EEDB}
+.opts button:hover{transform:translateY(-3px) rotate(-.8deg);border-color:var(--ink)}
+.opts button.ok{border-color:#3f7a3a;background:#CFE6C6}
+.opts button.ng{border-color:var(--red);background:#F9D3C8}
+.fb{min-height:3.4em;margin:14px 0 0;font-weight:700}
+.go{min-height:50px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;transition:background .2s,transform .2s}
+.go:hover{background:var(--red);transform:translateY(-2px)}
+.score{font:clamp(48px,8vw,80px)/1.1 var(--en);color:var(--red);margin:6px 0}
+@media(max-width:800px){.qgrid{grid-template-columns:minmax(0,1fr)}.qgrid .fig{max-height:44vh}}
+
+/* 基本 */
+.basics{margin:0 max(5vw,16px) 48px;padding:clamp(28px,4vw,44px);background:var(--soft);border-radius:32px 24px 36px 26px / 26px 34px 24px 32px}
+.basics .wrap{max-width:1080px}
+.basics h3{font-size:24px;margin:2px 0 16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 28px}
+.cols p{margin:0;font-size:15px;color:#3d3532}.cols b{display:block;font-weight:900;font-size:17px;margin-bottom:4px;color:var(--ink)}
+.foot{font-size:13px;color:var(--mute);margin-top:22px}
+.myon{display:inline-flex;align-items:baseline;gap:10px;margin-top:8px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;transition:background .2s,transform .2s}
+.myon .en{color:var(--y);font-size:18px}
+.myon:hover{background:var(--red);transform:translateY(-2px)}
+.ad{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px) 24px}
+.ad-label{font-size:12px;color:var(--mute);margin-bottom:4px}
+
+/* Myon のロゴ(ヘッダー左) */
+.myon-logo { display:inline-flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); }
+.myon-logo .ml-en { font:34px/1 var(--en); }
+.myon-logo .ml-ja { font:700 11px var(--bd); color:var(--mute); letter-spacing:.2em; }
+.myon-logo:hover .ml-en { color:var(--red); }
